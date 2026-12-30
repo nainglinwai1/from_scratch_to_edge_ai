@@ -76,6 +76,7 @@ new_course/
 │   ├── quality-review-checklist.md
 │   ├── reviewer-brief.md
 │   └── week-01-quality-review.md … week-12-quality-review.md
+├── promo/                     # ready-to-post launch copy + 1280×640 social card
 └── site/
     ├── build_site.py          # regenerates the static course portal
     └── index.html             # course portal (published on GitHub Pages)
