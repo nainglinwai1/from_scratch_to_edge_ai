@@ -14,8 +14,10 @@ unposted; copy from `announcements.md` into whichever platform you choose.
 | File | Use |
 |---|---|
 | `announcements.md` | One-liner, short blurb, LinkedIn post, X/Twitter thread, Mastodon/Bluesky post, community/Reddit post, student email, colleague email, hashtags |
-| `banner.png` | 1280 × 640 social card (rendered from `banner.html`) |
+| `linkedin-article.md` | Long-form LinkedIn article with title, subtitle, cover/inline image notes and publishing checklist |
+| `banner.png` | 1280 × 640 social card / article cover (rendered from `banner.html`) |
 | `banner.html` | Source of the social card; edit and re-render if wording changes |
+| `portal-preview.png` | 1280 × 900 screenshot of the live course portal (inline image for the article) |
 | `README.md` | This fact sheet and posting notes |
 
 ## Course at a glance
