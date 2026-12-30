@@ -4,8 +4,8 @@
 **Value:** 50% of the course grade (50 points)
 **Week 12 module:** `../modules/week-12-capstone-showcase/`
 **Status:** Reviewed with Week 12 — approved with minor revisions (2026-12-30; see
-`../review/week-12-quality-review.md`); all findings and residuals are closed. Awaiting
-Course Director release approval; not published or deployed.
+`../review/week-12-quality-review.md`); all findings and residuals are closed. Published in
+the course repository and on the course portal: https://nainglinwai1.github.io/from_scratch_to_edge_ai/
 
 This package is the self-contained student and instructor kit for the capstone. It
 is consistent with the Week 12 module and the course assessment plan
@@ -104,6 +104,5 @@ No number may be reported at a higher level than the evidence that produced it.
 ## Status
 
 Reviewed and approved with minor revisions together with Week 12 (2026-12-30; see
-`../review/week-12-quality-review.md`); all findings and residuals are closed.
-Awaiting Course Director release approval. Nothing in this package is published or
-deployed without explicit approval from the instructor or Course Director.
+`../review/week-12-quality-review.md`); all findings and residuals are closed. Published in
+the course repository and on the course portal: https://nainglinwai1.github.io/from_scratch_to_edge_ai/

@@ -100,5 +100,5 @@ downloaded to `demos/data/`. No GPU is required.
 
 Pilot module — independently reviewed and **approved** (2026-12-30; see
 `new_course/review/week-08-quality-review.md`). All review findings are closed; the
-full 12-week course has been produced on this approved template. Awaiting Course
-Director release approval; not published or deployed.
+full 12-week course has been produced on this approved template. Published in the
+course repository and on the course portal: https://nainglinwai1.github.io/from_scratch_to_edge_ai/.

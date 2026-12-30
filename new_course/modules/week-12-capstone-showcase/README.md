@@ -137,4 +137,4 @@ host simulator and a board-runner skeleton.
 
 ## Status
 
-Independently reviewed and **approved with minor revisions** (2026-12-30; see `new_course/review/week-12-quality-review.md`); all findings and residual editorial items are closed. Awaiting Course Director release approval; not published or deployed.
+Independently reviewed and **approved with minor revisions** (2026-12-30; see `new_course/review/week-12-quality-review.md`); all findings and residual editorial items are closed. Published in the course repository and on the course portal: https://nainglinwai1.github.io/from_scratch_to_edge_ai/

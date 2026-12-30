@@ -144,4 +144,4 @@ Run order:
 
 ## Status
 
-Independently reviewed and **approved** (2026-12-30; see `new_course/review/week-04-quality-review.md`). All review findings are closed. Awaiting Course Director release approval; not published or deployed.
+Independently reviewed and **approved** (2026-12-30; see `new_course/review/week-04-quality-review.md`). All review findings are closed. Published in the course repository and on the course portal: https://nainglinwai1.github.io/from_scratch_to_edge_ai/
