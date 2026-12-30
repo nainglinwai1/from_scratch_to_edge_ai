@@ -1,0 +1,671 @@
+/* @theme week08 */
+
+@import 'default';
+
+/*
+ * Week 8 theme — "From Scratch to Edge AI"
+ * 16:9 (1280 x 720), light academic look, blue/teal/amber accents.
+ * Designed for screen, print, and PPTX export (no reliance on hover,
+ * animation, or color alone; backgrounds keep exact colors when printed).
+ */
+
+:root {
+  --w8-bg: #f8fafc;
+  --w8-surface: #ffffff;
+  --w8-ink: #0f172a;
+  --w8-muted: #475569;
+  --w8-faint: #64748b;
+  --w8-line: #cbd5e1;
+  --w8-line-soft: #e2e8f0;
+  --w8-blue: #2563eb;
+  --w8-blue-dark: #1d4ed8;
+  --w8-blue-soft: #eff6ff;
+  --w8-teal: #0d9488;
+  --w8-teal-dark: #0f766e;
+  --w8-teal-soft: #f0fdfa;
+  --w8-amber: #d97706;
+  --w8-amber-soft: #fffbeb;
+  --w8-code-bg: #0f172a;
+  --w8-code-fg: #e2e8f0;
+  --w8-sans: "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+}
+
+/* ---------- Slide frame ---------- */
+
+section {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  display: block;
+  place-content: start start;
+  align-content: start;
+  justify-content: start;
+  padding: 50px 64px 72px;
+  background-color: var(--w8-bg);
+  background-image: linear-gradient(
+    90deg,
+    var(--w8-blue) 0%,
+    var(--w8-blue) 56%,
+    var(--w8-teal) 56%,
+    var(--w8-teal) 82%,
+    var(--w8-amber) 82%,
+    var(--w8-amber) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 6px;
+  background-position: top left;
+  color: var(--w8-ink);
+  font-family: "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.36;
+  letter-spacing: 0;
+  text-align: left;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+section *,
+section *::before,
+section *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Headings ---------- */
+
+section h1,
+section h2,
+section h3,
+section h4,
+section h5,
+section h6 {
+  color: var(--w8-ink);
+  font-family: var(--w8-sans, "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+}
+
+section h1 {
+  font-size: 52px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+/* Content-slide title: dark text with a blue accent bar. */
+section h2 {
+  position: relative;
+  font-size: 38px;
+  margin: 0 0 16px;
+  padding: 0 0 0 18px;
+  border: 0;
+}
+
+section h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  bottom: 0.14em;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--w8-blue);
+}
+
+section h3 {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--w8-blue-dark);
+  margin: 16px 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+section h4 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--w8-teal-dark);
+  margin: 14px 0 6px;
+}
+
+section h5,
+section h6 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--w8-muted);
+  margin: 12px 0 4px;
+}
+
+/* ---------- Body text, lists, links ---------- */
+
+section p {
+  margin: 0 0 11px;
+}
+
+section p:last-child {
+  margin-bottom: 0;
+}
+
+section strong {
+  color: var(--w8-ink);
+  font-weight: 700;
+}
+
+section em {
+  color: var(--w8-ink);
+}
+
+section a {
+  color: var(--w8-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+section ul,
+section ol {
+  margin: 0 0 11px;
+  padding-left: 1.25em;
+}
+
+section li {
+  margin: 0 0 7px;
+  padding-left: 0.1em;
+}
+
+section li + li {
+  margin-top: 0;
+}
+
+section ul > li::marker {
+  color: var(--w8-blue);
+  font-weight: 700;
+}
+
+section ol > li::marker {
+  color: var(--w8-blue-dark);
+  font-weight: 700;
+}
+
+section ul ul,
+section ol ul,
+section ul ol,
+section ol ol {
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+
+section hr {
+  border: 0;
+  height: 2px;
+  background: var(--w8-line-soft);
+  margin: 18px 0;
+}
+
+section mark {
+  background: #fef3c7;
+  color: var(--w8-ink);
+  padding: 0 0.12em;
+  border-radius: 3px;
+}
+
+/* ---------- Blockquotes (callouts & key takeaways) ---------- */
+
+section blockquote {
+  margin: 12px 0 0;
+  padding: 11px 18px 11px 20px;
+  border: 0;
+  border-left: 6px solid var(--w8-teal);
+  border-radius: 0 10px 10px 0;
+  background: var(--w8-teal-soft);
+  color: #134e4a;
+  font-size: 0.84em;
+  font-style: normal;
+  line-height: 1.36;
+}
+
+section blockquote p {
+  margin: 0;
+}
+
+section blockquote strong {
+  color: var(--w8-teal-dark);
+}
+
+section blockquote code {
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+section blockquote > :first-child {
+  margin-top: 0;
+}
+
+section blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Tables ---------- */
+
+section table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 8px 0 12px;
+  font-size: 22px;
+  line-height: 1.28;
+  font-variant-numeric: tabular-nums;
+  background: var(--w8-surface);
+  overflow: visible;
+}
+
+section table tr {
+  background: transparent;
+  border: 0;
+}
+
+section table th,
+section table td {
+  padding: 7px 12px;
+  border: 1px solid var(--w8-line);
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+section table thead th {
+  background: var(--w8-blue);
+  color: #ffffff;
+  font-weight: 700;
+  border-color: var(--w8-blue-dark);
+  line-height: 1.22;
+}
+
+section table tbody tr:nth-child(even) td {
+  background: #f1f5fd;
+}
+
+section table tbody tr:nth-child(odd) td {
+  background: var(--w8-surface);
+}
+
+section table th[align="right"],
+section table td[align="right"],
+section table th[style*="text-align: right"],
+section table td[style*="text-align: right"] {
+  text-align: right;
+}
+
+section table th[align="center"],
+section table td[align="center"],
+section table th[style*="text-align: center"],
+section table td[style*="text-align: center"] {
+  text-align: center;
+}
+
+section table code {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  font-size: 0.9em;
+  padding: 0.08em 0.28em;
+}
+
+section table strong {
+  color: var(--w8-ink);
+}
+
+/* Slightly tighter typography for a few content-heavy slides. */
+section.compact {
+  font-size: 25px;
+  line-height: 1.34;
+}
+
+section.compact h2 {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+section.compact ul,
+section.compact ol {
+  margin-bottom: 9px;
+}
+
+section.compact li {
+  margin-bottom: 5px;
+}
+
+section.compact p.note {
+  font-size: 0.74em;
+}
+
+/* Slightly tighter table for text-heavy comparison slides. */
+section.dense table {
+  font-size: 20px;
+  line-height: 1.24;
+}
+
+section.dense table th,
+section.dense table td {
+  padding: 4px 9px;
+}
+
+/* ---------- Code ---------- */
+
+section code {
+  font-family: "Cascadia Code", "Consolas", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 0.86em;
+  font-variant-ligatures: none;
+  background: #e2e8f0;
+  color: var(--w8-ink);
+  padding: 0.1em 0.34em;
+  border-radius: 5px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+section pre,
+section marp-pre {
+  background: var(--w8-code-bg);
+  color: var(--w8-code-fg);
+  border: 1px solid #1e293b;
+  border-left: 6px solid var(--w8-teal);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 8px 0 12px;
+  font-size: 20px;
+  line-height: 1.34;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  tab-size: 2;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+section pre code,
+section marp-pre code {
+  display: block;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1em;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+  word-break: inherit;
+}
+
+section pre code::before,
+section pre code::after {
+  content: none;
+}
+
+/* Syntax highlighting tuned for the dark code block. */
+section .hljs {
+  background: transparent;
+  color: var(--w8-code-fg);
+}
+
+section .hljs-comment,
+section .hljs-quote {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+section .hljs-keyword,
+section .hljs-selector-tag,
+section .hljs-literal,
+section .hljs-doctag,
+section .hljs-name,
+section .hljs-section,
+section .hljs-strong {
+  color: #93c5fd;
+}
+
+section .hljs-string,
+section .hljs-regexp,
+section .hljs-addition,
+section .hljs-attribute,
+section .hljs-template-tag,
+section .hljs-template-variable {
+  color: #86efac;
+}
+
+section .hljs-number,
+section .hljs-symbol,
+section .hljs-bullet,
+section .hljs-type,
+section .hljs-built_in {
+  color: #fcd34d;
+}
+
+section .hljs-title,
+section .hljs-title.function_,
+section .hljs-title.class_,
+section .hljs-selector-id,
+section .hljs-selector-class {
+  color: #fca5a5;
+}
+
+section .hljs-attr,
+section .hljs-variable,
+section .hljs-property,
+section .hljs-params,
+section .hljs-operator,
+section .hljs-subst {
+  color: #c4b5fd;
+}
+
+section .hljs-meta,
+section .hljs-meta .hljs-keyword {
+  color: #94a3b8;
+}
+
+section .hljs-deletion {
+  color: #fca5a5;
+}
+
+section .hljs-emphasis {
+  font-style: italic;
+}
+
+/* Shrink code slightly on the densest code slide. */
+section.code-sm pre,
+section.code-sm marp-pre {
+  font-size: 19px;
+  line-height: 1.3;
+  padding: 12px 16px;
+}
+
+/* ---------- Images & diagrams ---------- */
+
+section img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 10px auto 0;
+  border: 1px solid var(--w8-line);
+  border-radius: 10px;
+  background: var(--w8-surface);
+  box-sizing: border-box;
+}
+
+/* Slightly smaller figures when a diagram shares the slide with text. */
+section.figure-md img {
+  width: 92%;
+}
+
+section.figure-sm img {
+  width: 86%;
+}
+
+/* ---------- Footer and pagination ---------- */
+
+section footer {
+  position: absolute;
+  left: 64px;
+  right: 190px;
+  bottom: 20px;
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+  color: var(--w8-muted);
+  overflow: hidden;
+}
+
+section::after {
+  content: attr(data-marpit-pagination) " / " attr(data-marpit-pagination-total);
+  display: block;
+  position: absolute;
+  right: 64px;
+  bottom: 19px;
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--w8-muted);
+}
+
+section:not([data-marpit-pagination])::after {
+  display: none;
+}
+
+/* ---------- Title slide ---------- */
+
+section.lead {
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 78px 92px 104px;
+  background-color: var(--w8-bg);
+  background-image:
+    radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.15), transparent 40%),
+    radial-gradient(circle at 82% 90%, rgba(13, 148, 136, 0.16), transparent 44%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+section.lead::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--w8-blue) 0%,
+    var(--w8-blue) 46%,
+    var(--w8-teal) 46%,
+    var(--w8-teal) 76%,
+    var(--w8-amber) 76%,
+    var(--w8-amber) 100%
+  );
+}
+
+section.lead h1 {
+  font-size: 62px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--w8-ink);
+  margin: 0 0 16px;
+  max-width: 1020px;
+}
+
+section.lead h2 {
+  font-size: 31px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--w8-blue-dark);
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+section.lead h2::before {
+  content: none;
+}
+
+section.lead p {
+  font-size: 23px;
+  color: var(--w8-muted);
+  margin: 0 0 10px;
+  max-width: 960px;
+}
+
+section.lead blockquote {
+  margin-top: 22px;
+  max-width: 1000px;
+  font-size: 22px;
+  padding: 14px 22px;
+}
+
+section.lead footer {
+  left: 92px;
+  color: var(--w8-muted);
+}
+
+section.lead::after {
+  right: 92px;
+  color: var(--w8-muted);
+}
+
+/* ---------- Small helpers ---------- */
+
+section .kicker {
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--w8-teal-dark);
+  margin-bottom: 6px;
+}
+
+section .muted {
+  color: var(--w8-muted);
+}
+
+section .small {
+  font-size: 0.76em;
+  color: var(--w8-muted);
+}
+
+section .note {
+  font-size: 0.72em;
+  line-height: 1.3;
+  color: var(--w8-muted);
+  margin-top: 8px;
+}
+
+section .center {
+  text-align: center;
+}
+
+/* ---------- Print safety ---------- */
+
+@media print {
+  section {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

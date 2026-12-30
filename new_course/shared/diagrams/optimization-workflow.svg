@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-labelledby="title desc">
+  <title id="title">Model optimization workflow</title>
+  <desc id="desc">Five steps: FP32 baseline, export and validate ONNX, quantize to INT8 with dynamic or static post-training quantization, benchmark accuracy, size and latency, then package for Week 9.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .card-h { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .card-b { font-size: 15px; fill: #334155; }
+      .num { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .tag { font-size: 14px; font-weight: 600; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="380" fill="#f8fafc"/>
+  <text x="64" y="58" class="t h">The optimization workflow: measure, change one thing, measure again</text>
+  <text x="64" y="88" class="t sub">Week 8 turns Week 7 theory into a reproducible experiment on TinyCNN (105,866 parameters, MNIST).</text>
+
+  <!-- connector line behind cards -->
+  <line x1="150" y1="215" x2="1130" y2="215" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Card 1 -->
+  <g>
+    <rect x="64" y="140" width="212" height="170" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="88" cy="164" r="15" fill="#2563eb"/>
+    <text x="88" y="170" text-anchor="middle" class="t num">1</text>
+    <text x="112" y="170" class="t card-h">FP32 baseline</text>
+    <text x="82" y="202" class="t card-b">Train / load TinyCNN</text>
+    <text x="82" y="224" class="t card-b">Measure test accuracy</text>
+    <text x="82" y="246" class="t card-b">Count parameters</text>
+    <text x="82" y="268" class="t card-b">Record file size</text>
+    <text x="82" y="294" class="t tag">98.49% · 425,503 B</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g>
+    <rect x="300" y="140" width="212" height="170" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <circle cx="324" cy="164" r="15" fill="#2563eb"/>
+    <text x="324" y="170" text-anchor="middle" class="t num">2</text>
+    <text x="348" y="170" class="t card-h">Export &amp; validate</text>
+    <text x="318" y="202" class="t card-b">PyTorch to ONNX</text>
+    <text x="318" y="224" class="t card-b">opset 17, batch 1</text>
+    <text x="318" y="246" class="t card-b">onnx.checker</text>
+    <text x="318" y="268" class="t card-b">Compare outputs in ORT</text>
+    <text x="318" y="294" class="t tag">max |diff| ~ 1.371e-6</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g>
+    <rect x="536" y="140" width="212" height="170" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+    <circle cx="560" cy="164" r="15" fill="#0d9488"/>
+    <text x="560" y="170" text-anchor="middle" class="t num">3</text>
+    <text x="584" y="170" class="t card-h">INT8 quantization</text>
+    <text x="554" y="202" class="t card-b">Dynamic: weights only</text>
+    <text x="554" y="224" class="t card-b">Static PTQ: weights +</text>
+    <text x="554" y="244" class="t card-b">activations + calibration</text>
+    <text x="554" y="266" class="t card-b">QDQ format</text>
+    <text x="554" y="294" class="t tag">113,843 / 116,881 B</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g>
+    <rect x="772" y="140" width="212" height="170" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+    <circle cx="796" cy="164" r="15" fill="#d97706"/>
+    <text x="796" y="170" text-anchor="middle" class="t num">4</text>
+    <text x="820" y="170" class="t card-h">Benchmark</text>
+    <text x="790" y="202" class="t card-b">Accuracy (full test set)</text>
+    <text x="790" y="224" class="t card-b">File size (bytes)</text>
+    <text x="790" y="246" class="t card-b">Latency: warm-up,</text>
+    <text x="790" y="266" class="t card-b">1000 runs, median, p95</text>
+    <text x="790" y="294" class="t tag">98.44% · 0.0236 ms</text>
+  </g>
+
+  <!-- Card 5 -->
+  <g>
+    <rect x="1008" y="140" width="212" height="170" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+    <circle cx="1032" cy="164" r="15" fill="#7c3aed"/>
+    <text x="1032" y="170" text-anchor="middle" class="t num">5</text>
+    <text x="1056" y="170" class="t card-h">Readiness package</text>
+    <text x="1026" y="202" class="t card-b">model.onnx</text>
+    <text x="1026" y="224" class="t card-b">Calibration set + seed</text>
+    <text x="1026" y="246" class="t card-b">metrics.json</text>
+    <text x="1026" y="268" class="t card-b">report.md</text>
+    <text x="1026" y="294" class="t tag">Hand-off to Week 9</text>
+  </g>
+
+  <text x="64" y="348" class="t sub">Rule: change one factor at a time, keep the evaluation split fixed, and report accuracy deltas in percentage points (pp).</text>
+</svg>

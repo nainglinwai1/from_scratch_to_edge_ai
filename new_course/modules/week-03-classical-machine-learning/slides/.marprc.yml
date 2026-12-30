@@ -1,0 +1,6 @@
+# Marp CLI configuration for Week 8 slides.
+# Registers the shared theme so the documented export commands resolve
+# `theme: week08`, and enables the small inline HTML used for footnote lines.
+themeSet:
+  - ./theme.css
+html: true

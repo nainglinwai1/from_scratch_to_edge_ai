@@ -1,0 +1,70 @@
+{
+  "recommended_resolution": 320,
+  "recommended_conf": 0.6,
+  "recommended_nms_iou": 0.5,
+  "validation_at_recommended": {
+    "conf": 0.6,
+    "detections": 22,
+    "tp": 18,
+    "fp": 4,
+    "fn": 1,
+    "precision": 0.8182,
+    "recall": 0.9474,
+    "f1": 0.878,
+    "per_class": {
+      "0": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "gt": 7,
+        "pred": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "1": {
+        "tp": 11,
+        "fp": 4,
+        "fn": 1,
+        "gt": 12,
+        "pred": 15,
+        "precision": 0.7333,
+        "recall": 0.9167,
+        "f1": 0.8148
+      }
+    }
+  },
+  "best_f1_point": {
+    "conf": 0.75,
+    "detections": 17,
+    "tp": 16,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.9412,
+    "recall": 0.8421,
+    "f1": 0.8889,
+    "per_class": {
+      "0": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "gt": 7,
+        "pred": 6,
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1": 0.9231
+      },
+      "1": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 2,
+        "gt": 12,
+        "pred": 11,
+        "precision": 0.9091,
+        "recall": 0.8333,
+        "f1": 0.8696
+      }
+    }
+  },
+  "note": "Starting point from a 12-image synthetic validation split; confirm on board and deployment-like data."
+}

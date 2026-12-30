@@ -1,0 +1,3 @@
+int8 keys ['/classifier/classifier.1/Relu_output_0_Relu', 'input', 'input/features/features.1/Relu_output_0_Relu_si8', 'logits_Gemm', 'logits_Gemm_f32']
+bf16 keys ['/classifier/classifier.1/Relu_output_0_Relu', '/flatten/Flatten_output_0_Flatten', 'input', 'logits_Gemm', 'logits_Gemm_f32']
+done

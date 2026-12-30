@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510" role="img" aria-labelledby="title desc">
+  <title id="title">What the compiler does to a high-level graph</title>
+  <desc id="desc">Three panels. Left: ONNX high-level FP32 operators Conv, Relu, MaxPool, Flatten, Gemm. Middle: TPU-MLIR lowers them into top.Input, tpu.Conv2D with fused ReLU, tpu.Pool2D, tpu.Reshape, tpu.MatMul, and tpu.Cast with quantized types. Right: cvimodel packages INT8 weights, command buffers, I/O tensors, and metadata for cviruntime on the NPU.</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 29px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .h { font-size: 19px; font-weight: 700; }
+      .body { font-size: 14.5px; fill: #334155; }
+      .mono { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 14px; fill: #1e293b; }
+      .tag { font-size: 12.5px; font-weight: 700; }
+      .arrowlabel { font-size: 13px; font-weight: 700; fill: #0f766e; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="510" fill="#f8fafc"/>
+  <text x="40" y="48" class="t title">What the compiler does to a high-level graph</text>
+  <text x="40" y="76" class="t sub">High-level operators, quantized MLIR operators, and an NPU package are three different representations.</text>
+
+  <!-- Panel A -->
+  <rect x="32" y="104" width="340" height="320" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="52" y="136" class="t h">ONNX graph · FP32</text>
+  <text x="52" y="158" class="t body">generic tensor operators</text>
+  <rect x="52" y="176" width="300" height="34" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="198" class="t mono">Conv 1->16 (3×3) + Relu</text>
+  <rect x="52" y="216" width="300" height="34" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="238" class="t mono">MaxPool 2×2</text>
+  <rect x="52" y="256" width="300" height="34" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="278" class="t mono">Conv 16->32 (3×3) + Relu</text>
+  <rect x="52" y="296" width="300" height="34" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="318" class="t mono">MaxPool 2×2 -> Flatten</text>
+  <rect x="52" y="336" width="300" height="34" rx="7" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="64" y="358" class="t mono">Gemm 1568->64 + Relu -> Gemm 64->10</text>
+  <text x="52" y="398" class="t body">TinyCNN: 10 nodes, 5 op types,</text>
+  <text x="52" y="418" class="t body">105,866 parameters</text>
+
+  <line x1="378" y1="264" x2="440" y2="264" stroke="#334155" stroke-width="3" marker-end="url(#arr2)"/>
+  <text x="384" y="240" class="t arrowlabel">lower</text>
+  <text x="384" y="256" class="t arrowlabel">&amp; fuse</text>
+
+  <!-- Panel B -->
+  <rect x="448" y="104" width="400" height="320" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="468" y="136" class="t h">MLIR · TPU-MLIR lowering</text>
+  <text x="468" y="158" class="t body">quantized types, shapes, attributes</text>
+  <text x="468" y="186" class="t mono">top.Input (mean, scale, gray)</text>
+  <text x="468" y="210" class="t mono">tpu.Conv2D {do_relu = true} : i8</text>
+  <text x="468" y="234" class="t mono">tpu.Pool2D (Max, 2×2, stride 2)</text>
+  <text x="468" y="258" class="t mono">tpu.Conv2D {do_relu = true} : i8</text>
+  <text x="468" y="282" class="t mono">tpu.Pool2D -> tpu.Reshape</text>
+  <text x="468" y="306" class="t mono">tpu.MatMul (1568->64) : i8</text>
+  <text x="468" y="330" class="t mono">tpu.MatMul (64->10) : i8</text>
+  <text x="468" y="354" class="t mono">tpu.Cast -> logits_Gemm_f32</text>
+  <text x="468" y="388" class="t body">qscale per tensor from calibration table</text>
+  <text x="468" y="410" class="t body">layer groups · local memory · addresses</text>
+
+  <line x1="854" y1="264" x2="916" y2="264" stroke="#334155" stroke-width="3" marker-end="url(#arr2)"/>
+  <text x="852" y="224" class="t arrowlabel">quantize,</text>
+  <text x="852" y="238" class="t arrowlabel">schedule,</text>
+  <text x="852" y="252" class="t arrowlabel">codegen</text>
+
+  <!-- Panel C -->
+  <rect x="924" y="104" width="324" height="320" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="944" y="136" class="t h">cvimodel · NPU package</text>
+  <text x="944" y="158" class="t body">binary loaded by cviruntime</text>
+  <rect x="944" y="176" width="284" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="956" y="198" class="t mono">INT8 weights + packed biases</text>
+  <rect x="944" y="216" width="284" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="956" y="238" class="t mono">command buffers (NPU ops)</text>
+  <rect x="944" y="256" width="284" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="956" y="278" class="t mono">I/O tensors + qscales + metadata</text>
+  <rect x="944" y="296" width="284" height="34" rx="7" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="956" y="318" class="t mono">platform header: cv181x</text>
+  <text x="944" y="360" class="t body">111,984 bytes (INT8)</text>
+  <text x="944" y="382" class="t body">217,624 bytes (BF16)</text>
+  <text x="944" y="410" class="t body">runs on SG2002 NPU in Week 10</text>
+
+  <text x="40" y="462" class="t body">Unsupported operators may fail at conversion or run on the CPU; check the layer list and validate on the target.</text>
+  <text x="40" y="484" class="t body">The compiler, not the ONNX file, decides precision, fusion, memory layout, and command order.</text>
+</svg>

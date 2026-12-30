@@ -1,0 +1,141 @@
+{
+  "seed": 42,
+  "dataset": {
+    "rows": 350,
+    "raw_columns": [
+      "Study_Hours",
+      "Attendance_Percentage",
+      "Previous_Exam_Scores",
+      "Assignment_Completion",
+      "Sleep_Hours",
+      "Final_Exam_Score"
+    ],
+    "numeric_features": [
+      "Study_Hours",
+      "Attendance_Percentage",
+      "Previous_Exam_Scores",
+      "Assignment_Completion"
+    ],
+    "categorical_feature": "Sleep_Pattern",
+    "binary_target": "Pass (Final_Exam_Score >= 70)",
+    "missing_cells_total": 10,
+    "pass_counts": {
+      "0": 154,
+      "1": 196
+    },
+    "sleep_pattern_counts": {
+      "Short": 81,
+      "Typical": 180,
+      "Long": 89
+    }
+  },
+  "split": {
+    "train_rows": 280,
+    "test_rows": 70,
+    "train_pass": 157,
+    "test_pass": 39,
+    "train_pass_rate": 0.5607142857142857,
+    "test_pass_rate": 0.5571428571428572
+  },
+  "preprocessing": {
+    "imputation_strategy": "median",
+    "imputation_medians_train": {
+      "Study_Hours": 5.6,
+      "Attendance_Percentage": 75.2,
+      "Previous_Exam_Scores": 67.5,
+      "Assignment_Completion": 51.75
+    },
+    "one_hot_drop": "first",
+    "encoded_columns": [
+      "Sleep_Pattern_Short",
+      "Sleep_Pattern_Typical"
+    ],
+    "feature_columns": [
+      "Study_Hours",
+      "Attendance_Percentage",
+      "Previous_Exam_Scores",
+      "Assignment_Completion",
+      "Sleep_Pattern_Short",
+      "Sleep_Pattern_Typical"
+    ],
+    "scaler_means_train": {
+      "Study_Hours": 5.5024999999999995,
+      "Attendance_Percentage": 74.76464285714285,
+      "Previous_Exam_Scores": 67.33428571428571,
+      "Assignment_Completion": 51.49357142857143,
+      "Sleep_Pattern_Short": 0.22142857142857142,
+      "Sleep_Pattern_Typical": 0.5071428571428571
+    },
+    "scaler_stds_train": {
+      "Study_Hours": 2.622272903145557,
+      "Attendance_Percentage": 14.40721049190867,
+      "Previous_Exam_Scores": 16.059446581056147,
+      "Assignment_Completion": 29.473767296928116,
+      "Sleep_Pattern_Short": 0.41520833226667486,
+      "Sleep_Pattern_Typical": 0.499948976988489
+    }
+  },
+  "classifiers_preview": {
+    "logistic_regression": {
+      "train_accuracy": 0.8357142857142857,
+      "test_accuracy": 0.9,
+      "coefficients_standardized": {
+        "Study_Hours": 2.1350434473985103,
+        "Attendance_Percentage": 1.4025906993930972,
+        "Previous_Exam_Scores": 1.70981501013034,
+        "Assignment_Completion": 0.9300930292716071,
+        "Sleep_Pattern_Short": 0.020841837082525214,
+        "Sleep_Pattern_Typical": 0.06879357648725516
+      },
+      "intercept": 0.49074568953162134
+    },
+    "knn_k5": {
+      "train_accuracy": 0.8642857142857143,
+      "test_accuracy": 0.8571428571428571
+    },
+    "decision_tree_depth3": {
+      "train_accuracy": 0.8285714285714286,
+      "test_accuracy": 0.9142857142857143,
+      "depth": 3,
+      "leaves": 8,
+      "feature_importances": {
+        "Study_Hours": 0.40857657445832646,
+        "Attendance_Percentage": 0.302717446320212,
+        "Previous_Exam_Scores": 0.2887059792214616,
+        "Assignment_Completion": 0.0,
+        "Sleep_Pattern_Short": 0.0,
+        "Sleep_Pattern_Typical": 0.0
+      }
+    }
+  },
+  "linear_regression_preview": {
+    "train_r2": 0.8325191917640559,
+    "test_r2": 0.8736125120345494,
+    "test_mae": 3.5040518617963254,
+    "test_mse": 18.60523282066453,
+    "test_rmse": 4.313378353525752,
+    "coefficients": {
+      "Study_Hours": 2.6434501352850166,
+      "Attendance_Percentage": 0.2851408755244864,
+      "Previous_Exam_Scores": 0.3214655565126953,
+      "Assignment_Completion": 0.0833430284859766,
+      "Sleep_Pattern_Short": -1.7124826437184808,
+      "Sleep_Pattern_Typical": -0.3179833130819884
+    },
+    "intercept": 10.012703067975544
+  },
+  "new_student": {
+    "profile": {
+      "Study_Hours": 8.0,
+      "Attendance_Percentage": 95.0,
+      "Previous_Exam_Scores": 80.0,
+      "Assignment_Completion": 100.0,
+      "Sleep_Hours": 8.0
+    },
+    "sleep_pattern": "Typical",
+    "linear_prediction": 91.9822513816132,
+    "logistic_proba_pass": 0.9994072082139073,
+    "knn_proba_pass": 1.0,
+    "tree_proba_pass": 0.9710144927536232
+  }
+}

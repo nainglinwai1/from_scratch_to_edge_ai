@@ -1,0 +1,54 @@
+{
+  "path": "onnx_yolo11n_320.onnx",
+  "bytes": 10500507,
+  "ir_version": 8,
+  "opsets": [
+    {
+      "domain": "ai.onnx",
+      "version": 17
+    }
+  ],
+  "producer": "pytorch 2.13.0",
+  "nodes": 320,
+  "initializers": 195,
+  "op_counts": {
+    "Conv": 88,
+    "Mul": 79,
+    "Sigmoid": 78,
+    "Concat": 21,
+    "Add": 16,
+    "Reshape": 11,
+    "Split": 10,
+    "MaxPool": 3,
+    "Transpose": 3,
+    "MatMul": 2,
+    "Resize": 2,
+    "Slice": 2,
+    "Softmax": 2,
+    "Sub": 2,
+    "Div": 1
+  },
+  "inputs": [
+    {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        320,
+        320
+      ],
+      "dtype": "FLOAT"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "output0",
+      "shape": [
+        1,
+        6,
+        2100
+      ],
+      "dtype": "FLOAT"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Week 3 — Classical Machine Learning (From Scratch to Edge AI)
+# Tested with Python 3.12, scikit-learn 1.9.0, pandas 3.0.5, NumPy 1.26.4,
+# and Matplotlib 3.10.9 on a CPU-only laptop.
+# Install into the same environment as your Jupyter kernel:
+#   python -m pip install -r requirements.txt
+
+scikit-learn>=1.2,<2.0
+numpy>=1.24,<2.0
+pandas>=2.0,<4.0
+matplotlib>=3.6,<4.0
+jupyter>=1.0
+notebook>=7.0
+ipykernel>=6.0

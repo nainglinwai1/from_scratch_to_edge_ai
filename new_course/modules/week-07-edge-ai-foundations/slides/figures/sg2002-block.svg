@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="580" viewBox="0 0 1280 580" role="img" aria-labelledby="title desc">
+  <title id="title">SG2002 SoC and LicheeRV Nano block diagram</title>
+  <desc id="desc">SG2002 contains a pin-selectable 1 GHz RISC-V C906 or Arm Cortex-A53 big core, a 700 MHz C906 coprocessor, an 8051 low-power core, a 1 TOPS INT8 NPU supporting BF16, 256 MiB DDR3 SiP memory, and runs Buildroot Linux or Debian. The LicheeRV Nano board adds 4-lane MIPI CSI, 2-lane MIPI DSI, TF card or SD NAND, USB 2.0 Type-C, and network variants: Wi-Fi 6 and BLE on W, 100M Ethernet on E.</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .soc-h { font-size: 18px; font-weight: 700; fill: #1d4ed8; }
+      .blk-h { font-size: 16px; font-weight: 700; }
+      .blk-b { font-size: 13.5px; fill: #334155; }
+      .chip-h { font-size: 16px; font-weight: 700; fill: #0f766e; }
+      .board-h { font-size: 17px; font-weight: 700; }
+      .board-b { font-size: 13.5px; fill: #334155; }
+      .warn { font-size: 14px; font-weight: 700; fill: #92400e; }
+      .note { font-size: 15px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="580" fill="#f8fafc"/>
+  <text x="56" y="46" class="t h">Inside the SG2002 and the LicheeRV Nano</text>
+  <text x="56" y="76" class="t sub">A 1 TOPS INT8 NPU, 256 MiB shared memory, and three CPU classes on a 22.86 x 35.56 mm board.</text>
+
+  <!-- SoC outline -->
+  <rect x="56" y="104" width="752" height="352" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="80" y="134" class="t soc-h">SG2002 system-on-chip (SoC)</text>
+
+  <!-- Big core -->
+  <rect x="80" y="150" width="336" height="74" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="96" y="174" class="t blk-h">Big core - pin-selectable</text>
+  <text x="96" y="196" class="t blk-b">1 GHz RISC-V Xuantie C906</text>
+  <text x="96" y="214" class="t blk-b">or Arm Cortex-A53 (choose at build time)</text>
+
+  <!-- Coprocessor -->
+  <rect x="428" y="150" width="172" height="74" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="442" y="174" class="t blk-h">Coprocessor</text>
+  <text x="442" y="196" class="t blk-b">700 MHz</text>
+  <text x="442" y="214" class="t blk-b">RISC-V C906</text>
+
+  <!-- Low power -->
+  <rect x="612" y="150" width="176" height="74" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="626" y="174" class="t blk-h">Low-power core</text>
+  <text x="626" y="196" class="t blk-b">8051</text>
+  <text x="626" y="214" class="t blk-b">(25-300 MHz)</text>
+
+  <!-- NPU -->
+  <rect x="80" y="242" width="340" height="104" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+  <text x="96" y="268" class="t chip-h">NPU - neural processing unit</text>
+  <text x="96" y="292" class="t blk-h">1 TOPS INT8, BF16 supported</text>
+  <text x="96" y="314" class="t blk-b">MAC arrays + local SRAM; runs the</text>
+  <text x="96" y="332" class="t blk-b">compiled symmetric INT8 .cvimodel</text>
+
+  <!-- Memory -->
+  <rect x="432" y="242" width="356" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="448" y="268" class="t soc-h">256 MiB DDR3 SiP</text>
+  <text x="448" y="292" class="t blk-h">2 Gbit; vendor label "256 MB"</text>
+  <text x="448" y="314" class="t blk-b">Shared with Linux, runtime, camera</text>
+  <text x="448" y="332" class="t blk-b">buffers, weights, and activations</text>
+
+  <!-- OS -->
+  <rect x="80" y="362" width="708" height="62" rx="10" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="96" y="386" class="t blk-h">Software: Buildroot Linux or Debian</text>
+  <text x="96" y="408" class="t blk-b">cviruntime loads the .cvimodel; camera, preprocessing, post-processing run on the CPU.</text>
+
+  <!-- Board panel -->
+  <rect x="832" y="104" width="392" height="352" rx="16" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="856" y="140" class="t board-h">On the LicheeRV Nano board</text>
+  <text x="856" y="176" class="t board-b">Camera: 4-lane MIPI CSI (22-pin),</text>
+  <text x="856" y="196" class="t board-b">dual CSI split supported</text>
+  <text x="856" y="232" class="t board-b">Display: 2-lane MIPI DSI (31-pin)</text>
+  <text x="856" y="268" class="t board-b">Storage: TF card or SD NAND</text>
+  <text x="856" y="304" class="t board-b">USB: 1 x 2.0 OTG Type-C</text>
+  <text x="856" y="340" class="t board-b">Network: Wi-Fi 6 + BLE (W variants);</text>
+  <text x="856" y="360" class="t board-b">100M Ethernet RJ45 (E variants)</text>
+  <text x="856" y="396" class="t board-b">Variants: B / E / W / WE</text>
+  <text x="856" y="432" class="t board-b">OS: Buildroot Linux / Debian</text>
+
+  <!-- Warning -->
+  <rect x="832" y="470" width="392" height="52" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <text x="856" y="492" class="t warn">Beta PCB revision 70405 is limited to 0.5 TOPS.</text>
+  <text x="856" y="512" class="t board-b">Check your board revision before quoting 1 TOPS.</text>
+
+  <text x="56" y="494" class="t note">Big core is selectable, not simultaneous; the 700 MHz C906 is a separate coprocessor.</text>
+  <text x="56" y="522" class="t note">The 1 TOPS rating is for INT8; BF16 is supported but is not the same throughput.</text>
+  <text x="56" y="550" class="t note">Sources: Sipeed LicheeRV Nano wiki; SG2002 TRM and preliminary datasheet.</text>
+</svg>

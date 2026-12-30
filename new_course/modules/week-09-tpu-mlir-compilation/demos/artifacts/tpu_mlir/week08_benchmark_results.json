@@ -1,0 +1,121 @@
+{
+  "experiment": "Week 8 TinyCNN quantization benchmark (ONNX Runtime CPU)",
+  "params": 105866,
+  "seed": 42,
+  "library_versions": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.20.1",
+    "numpy": "1.26.4"
+  },
+  "dataset": {
+    "name": "MNIST",
+    "train_images": 60000,
+    "test_images": 10000,
+    "evaluated_test_images": 10000,
+    "evaluation_batch_size": 1,
+    "preprocessing": "ToTensor + Normalize((0.1307,), (0.3081,))"
+  },
+  "calibration_count": 300,
+  "calibration": {
+    "sample_count": 300,
+    "split": "train",
+    "seed": 42,
+    "sampling": "random.Random(42).sample(range(len(train_ds)), 300)",
+    "indices_preview": [
+      41905,
+      7296,
+      1639,
+      48598,
+      18024,
+      16049,
+      14628,
+      9144,
+      48265,
+      6717
+    ],
+    "tensor_shape": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "class_counts": {
+      "0": 37,
+      "1": 26,
+      "2": 26,
+      "3": 36,
+      "4": 18,
+      "5": 29,
+      "6": 25,
+      "7": 45,
+      "8": 23,
+      "9": 35
+    },
+    "settings": {
+      "quant_format": "QDQ",
+      "activation_type": "QUInt8",
+      "weight_type": "QInt8",
+      "per_channel": true
+    }
+  },
+  "latency_protocol": {
+    "warmup_runs": 100,
+    "timed_runs": 1000,
+    "batch_size": 1,
+    "input_shape": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "fixed_input": "test_ds[0]",
+    "provider": "CPUExecutionProvider",
+    "session_options": {
+      "intra_op_num_threads": 0,
+      "inter_op_num_threads": 0,
+      "execution_mode": "ExecutionMode.ORT_SEQUENTIAL",
+      "graph_optimization_level": "GraphOptimizationLevel.ORT_ENABLE_ALL",
+      "note": "ONNX Runtime defaults; identical settings for all three models"
+    },
+    "statistics": "median and p95 (numpy.percentile, linear interpolation) over timed runs, in ms"
+  },
+  "models": {
+    "fp32": {
+      "label": "ONNX FP32",
+      "file": "tinycnn_fp32.onnx",
+      "file_bytes": 425503,
+      "size_reduction_vs_fp32": 1.0,
+      "accuracy": 0.9849,
+      "accuracy_percent": 98.49,
+      "median_ms": 0.039424499846063554,
+      "p95_ms": 0.042865900513788795,
+      "mean_ms": 0.057876378988112265
+    },
+    "dynamic_int8": {
+      "label": "ONNX dynamic INT8",
+      "file": "tinycnn_dynamic_int8.onnx",
+      "file_bytes": 113843,
+      "size_reduction_vs_fp32": 3.74,
+      "accuracy": 0.9848,
+      "accuracy_percent": 98.48,
+      "median_ms": 0.05921150022913935,
+      "p95_ms": 0.06313629987744207,
+      "mean_ms": 0.06546477698248054
+    },
+    "static_int8_qdq": {
+      "label": "ONNX static INT8 (QDQ)",
+      "file": "tinycnn_static_int8.onnx",
+      "file_bytes": 116881,
+      "size_reduction_vs_fp32": 3.64,
+      "accuracy": 0.9844,
+      "accuracy_percent": 98.44,
+      "median_ms": 0.02358250003453577,
+      "p95_ms": 0.024829249787217123,
+      "mean_ms": 0.023441959983756533
+    }
+  },
+  "timestamp": "2026-12-29T15:36:08+00:00"
+}

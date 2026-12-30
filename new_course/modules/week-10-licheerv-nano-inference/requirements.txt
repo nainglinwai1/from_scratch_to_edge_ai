@@ -1,0 +1,18 @@
+# Week 10 — Running Inference on the LicheeRV Nano
+# Host lab dependencies (demos and exercises). No board packages are installed via pip.
+# Tested stack (course environment, 2026-12-30):
+#   Python 3.12.3 · NumPy 1.26.4 · OpenCV 4.6.0 · ONNX Runtime 1.20.1 · Matplotlib 3.10.9
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+# Notes:
+#   - The host demos use ONNX Runtime (CPU) + OpenCV only; no PyTorch/GPU is required.
+#   - The board runner is C and links the vendor TPU SDK's cviruntime libraries on the
+#     board/cross-compile side; nothing in this file runs on the LicheeRV Nano.
+#   - Keep NumPy 1.26.x with ONNX Runtime 1.20.x to avoid ABI mismatches.
+numpy>=1.24,<2.0
+opencv-python>=4.6
+onnxruntime>=1.18,<1.22
+matplotlib>=3.6,<4.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0

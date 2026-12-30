@@ -1,0 +1,12 @@
+# Week 7 — Edge AI & Hardware Foundations
+# Runtime dependencies, tested with Python 3.12:
+#   numpy 1.26.4 · matplotlib 3.10.9 · jupyter/notebook/ipykernel
+# matplotlib is optional: it is used only for the Demo 1 memory-budget chart.
+# No PyTorch, ONNX, ONNX Runtime, or board toolchain is required this week.
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+numpy>=1.24,<2.0
+matplotlib>=3.6,<4.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0

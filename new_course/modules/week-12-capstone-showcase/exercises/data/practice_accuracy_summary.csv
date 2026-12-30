@@ -1,0 +1,3 @@
+model_variant,evidence_source,split,images,correct,accuracy_pct,evidence_label
+Baseline FP32 (host),Illustrative practice run,held-out test subset,1000,942,94.2,SYNTHETIC-PRACTICE
+INT8 compiled model (illustrative),Illustrative practice run,held-out test subset,1000,937,93.7,SYNTHETIC-PRACTICE

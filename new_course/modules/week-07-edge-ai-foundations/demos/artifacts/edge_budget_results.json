@@ -1,0 +1,552 @@
+{
+  "seed": 42,
+  "conventions": {
+    "mb": "10^6 bytes",
+    "mib": "2^20 = 1,048,576 bytes",
+    "mac_to_flops": "1 MAC = 2 FLOPs",
+    "tops": "1 TOPS = 10^12 FLOPs/s; peak floor = FLOPs / peak"
+  },
+  "sg2002": {
+    "soc": "Sophgo SG2002",
+    "big_core": "1 GHz RISC-V Xuantie C906 or Arm Cortex-A53, pin-selectable",
+    "minor_core": "700 MHz RISC-V Xuantie C906 coprocessor",
+    "low_power_core": "8051 low-power core (25-300 MHz per Sipeed wiki)",
+    "npu": "1 TOPS INT8; BF16 supported",
+    "memory": "256 MiB DDR3 SiP (2 Gbit; vendor label '256 MB')",
+    "storage": "TF card or SD NAND (bootable)",
+    "camera": "4-lane MIPI CSI input (22-pin), dual CSI split supported",
+    "display": "2-lane MIPI DSI output (31-pin)",
+    "usb": "1 x USB 2.0 OTG Type-C",
+    "wireless": "Wi-Fi 6 + BLE on W variants",
+    "ethernet": "100M RJ45 on E variants",
+    "os": "Buildroot Linux or Debian",
+    "beta_note": "beta PCB revision 70405 is limited to 0.5 TOPS",
+    "toolchain": "TPU-MLIR CV18xx path (--processor cv181x; examples use cv183x)"
+  },
+  "memory_budget": {
+    "total_mib": 256,
+    "os_mib": 64,
+    "runtime_mib": 24,
+    "io_mib": 16,
+    "headroom_mib": 32,
+    "reserved_mib": 136,
+    "working_mib": 120
+  },
+  "models": {
+    "TinyCNN": {
+      "display": "TinyCNN (MNIST)",
+      "params": 105866,
+      "conv_macs": 1016064,
+      "linear_macs": 100992,
+      "total_macs": 1117056,
+      "total_flops": 2234112,
+      "mflops": 2.234112,
+      "gflops": 0.002234112,
+      "input_shape": [
+        1,
+        1,
+        28,
+        28
+      ],
+      "weight_bytes": {
+        "FP32": 423464,
+        "FP16": 211732,
+        "INT8": 105866
+      },
+      "weight_mb": {
+        "FP32": 0.423464,
+        "FP16": 0.211732,
+        "INT8": 0.105866
+      },
+      "weight_mib": {
+        "FP32": 0.40384674072265625,
+        "FP16": 0.20192337036132812,
+        "INT8": 0.10096168518066406
+      },
+      "activation_bytes": {
+        "FP32": 100352,
+        "FP16": 50176,
+        "INT8": 25088
+      },
+      "activation_mib": {
+        "FP32": 0.095703125,
+        "FP16": 0.0478515625,
+        "INT8": 0.02392578125
+      },
+      "runtime_mib": {
+        "FP32": 0.49954986572265625,
+        "FP16": 0.24977493286132812,
+        "INT8": 0.12488746643066406
+      },
+      "peak_ms_at_1tops": 0.002234112,
+      "peak_us_at_1tops": 2.2341119999999997,
+      "largest_activation_note": "16 x 28 x 28 (first convolution output)",
+      "fit_int8": {
+        "dtype": "INT8",
+        "weights_mib": 0.10096168518066406,
+        "activations_mib": 0.02392578125,
+        "total_mib": 0.12488746643066406,
+        "fits": true,
+        "headroom_mib": 119.87511253356934,
+        "overflow_mib": 0.0
+      },
+      "fit_fp32": {
+        "dtype": "FP32",
+        "weights_mib": 0.40384674072265625,
+        "activations_mib": 0.095703125,
+        "total_mib": 0.49954986572265625,
+        "fits": true,
+        "headroom_mib": 119.50045013427734,
+        "overflow_mib": 0.0
+      },
+      "source": "Week 8 TinyCNN architecture; 105,866 parameters"
+    },
+    "CIFAR10CNN": {
+      "display": "CIFAR10CNN (CIFAR-10)",
+      "params": 666538,
+      "conv_macs": 29196288,
+      "linear_macs": 526848,
+      "total_macs": 29723136,
+      "total_flops": 59446272,
+      "mflops": 59.446272,
+      "gflops": 0.059446272,
+      "input_shape": [
+        1,
+        3,
+        32,
+        32
+      ],
+      "weight_bytes": {
+        "FP32": 2666152,
+        "FP16": 1333076,
+        "INT8": 666538
+      },
+      "weight_mb": {
+        "FP32": 2.666152,
+        "FP16": 1.333076,
+        "INT8": 0.666538
+      },
+      "weight_mib": {
+        "FP32": 2.5426406860351562,
+        "FP16": 1.2713203430175781,
+        "INT8": 0.6356601715087891
+      },
+      "activation_bytes": {
+        "FP32": 262144,
+        "FP16": 131072,
+        "INT8": 65536
+      },
+      "activation_mib": {
+        "FP32": 0.25,
+        "FP16": 0.125,
+        "INT8": 0.0625
+      },
+      "runtime_mib": {
+        "FP32": 2.7926406860351562,
+        "FP16": 1.3963203430175781,
+        "INT8": 0.6981601715087891
+      },
+      "peak_ms_at_1tops": 0.059446271999999994,
+      "peak_us_at_1tops": 59.446272,
+      "largest_activation_note": "32 x 32 x 32 (first two convolution outputs)",
+      "fit_int8": {
+        "dtype": "INT8",
+        "weights_mib": 0.6356601715087891,
+        "activations_mib": 0.0625,
+        "total_mib": 0.6981601715087891,
+        "fits": true,
+        "headroom_mib": 119.30183982849121,
+        "overflow_mib": 0.0
+      },
+      "fit_fp32": {
+        "dtype": "FP32",
+        "weights_mib": 2.5426406860351562,
+        "activations_mib": 0.25,
+        "total_mib": 2.7926406860351562,
+        "fits": true,
+        "headroom_mib": 117.20735931396484,
+        "overflow_mib": 0.0
+      },
+      "source": "Week 6 CIFAR10CNN architecture; 666,538 parameters"
+    },
+    "Detector-D": {
+      "display": "Detector-D (illustrative 30M)",
+      "params": 30000000,
+      "conv_macs": 23600000000,
+      "linear_macs": 0,
+      "total_macs": 23600000000,
+      "total_flops": 47200000000,
+      "mflops": 47200.0,
+      "gflops": 47.2,
+      "input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "weight_bytes": {
+        "FP32": 120000000,
+        "FP16": 60000000,
+        "INT8": 30000000
+      },
+      "weight_mb": {
+        "FP32": 120.0,
+        "FP16": 60.0,
+        "INT8": 30.0
+      },
+      "weight_mib": {
+        "FP32": 114.44091796875,
+        "FP16": 57.220458984375,
+        "INT8": 28.6102294921875
+      },
+      "activation_bytes": {
+        "FP32": 26214400,
+        "FP16": 13107200,
+        "INT8": 6553600
+      },
+      "activation_mib": {
+        "FP32": 25.0,
+        "FP16": 12.5,
+        "INT8": 6.25
+      },
+      "runtime_mib": {
+        "FP32": 139.44091796875,
+        "FP16": 69.720458984375,
+        "INT8": 34.8602294921875
+      },
+      "peak_ms_at_1tops": 47.199999999999996,
+      "peak_us_at_1tops": 47200.0,
+      "largest_activation_note": "32 x 320 x 320 after an assumed stride-2 first convolution",
+      "fit_int8": {
+        "dtype": "INT8",
+        "weights_mib": 28.6102294921875,
+        "activations_mib": 6.25,
+        "total_mib": 34.8602294921875,
+        "fits": true,
+        "headroom_mib": 85.1397705078125,
+        "overflow_mib": 0.0
+      },
+      "fit_fp32": {
+        "dtype": "FP32",
+        "weights_mib": 114.44091796875,
+        "activations_mib": 25.0,
+        "total_mib": 139.44091796875,
+        "fits": false,
+        "headroom_mib": -19.44091796875,
+        "overflow_mib": 19.44091796875
+      },
+      "source": "Illustrative 640x640 detector planning spec (47.2 GFLOPs); not a specific published model"
+    }
+  },
+  "max_utilization": {
+    "TinyCNN": {
+      "peak_ms": 0.002234112,
+      "at_10pct_ms": 0.02234112,
+      "at_25pct_ms": 0.008936448,
+      "at_50pct_ms": 0.004468224
+    },
+    "CIFAR10CNN": {
+      "peak_ms": 0.059446271999999994,
+      "at_10pct_ms": 0.5944627199999999,
+      "at_25pct_ms": 0.23778508799999998,
+      "at_50pct_ms": 0.11889254399999999
+    },
+    "Detector-D": {
+      "peak_ms": 47.199999999999996,
+      "at_10pct_ms": 471.99999999999994,
+      "at_25pct_ms": 188.79999999999998,
+      "at_50pct_ms": 94.39999999999999
+    }
+  },
+  "frame_budgets": {
+    "30fps": {
+      "fps": 30.0,
+      "period_ms": 33.333333333333336,
+      "overhead_ms": 8.0,
+      "inference_budget_ms": 25.333333333333336
+    },
+    "25fps": {
+      "fps": 25.0,
+      "period_ms": 40.0,
+      "overhead_ms": 8.0,
+      "inference_budget_ms": 32.0
+    },
+    "15fps": {
+      "fps": 15.0,
+      "period_ms": 66.66666666666667,
+      "overhead_ms": 8.0,
+      "inference_budget_ms": 58.66666666666667
+    }
+  },
+  "latency_examples": [
+    {
+      "label": "compute floor, Detector-D at 320",
+      "latency_ms": 11.8,
+      "fps": 84.7457627118644
+    },
+    {
+      "label": "illustrative NPU profile (median)",
+      "latency_ms": 18.0,
+      "fps": 55.55555555555556
+    },
+    {
+      "label": "illustrative NPU profile (p95)",
+      "latency_ms": 21.5,
+      "fps": 46.51162790697674
+    },
+    {
+      "label": "inference budget at 30 FPS",
+      "latency_ms": 25.333333333333336,
+      "fps": 39.473684210526315
+    },
+    {
+      "label": "example inference, median",
+      "latency_ms": 24.0,
+      "fps": 41.666666666666664
+    },
+    {
+      "label": "example inference, p95",
+      "latency_ms": 28.0,
+      "fps": 35.714285714285715
+    },
+    {
+      "label": "frame period at 30 FPS",
+      "latency_ms": 33.333333333333336,
+      "fps": 29.999999999999996
+    },
+    {
+      "label": "Detector-D peak floor at 640",
+      "latency_ms": 47.2,
+      "fps": 21.1864406779661
+    },
+    {
+      "label": "example slow inference",
+      "latency_ms": 60.0,
+      "fps": 16.666666666666668
+    }
+  ],
+  "resolution_scaling": {
+    "640": {
+      "resolution": "640x640",
+      "pixels": 409600,
+      "gflops": 47.2,
+      "peak_ms": 47.199999999999996,
+      "at_25pct_ms": 188.79999999999998,
+      "at_50pct_ms": 94.39999999999999
+    },
+    "320": {
+      "resolution": "320x320",
+      "pixels": 102400,
+      "gflops": 11.8,
+      "peak_ms": 11.799999999999999,
+      "at_25pct_ms": 47.199999999999996,
+      "at_50pct_ms": 23.599999999999998
+    }
+  },
+  "bandwidth": {
+    "raw_frame_bytes": 6220800,
+    "raw_frame_mb": 6.2208,
+    "raw_frame_mib": 5.9326171875,
+    "raw_30fps_mbps": 1492.992,
+    "raw_30fps_mbyte_per_s": 186.624,
+    "raw_8cam_gbps": 11.943936,
+    "jpeg_frame_bytes": 622080.0,
+    "jpeg_frame_mb": 0.62208,
+    "jpeg_30fps_mbps": 149.2992,
+    "jpeg_30fps_mbyte_per_s": 18.6624,
+    "jpeg_8cam_gbps": 1.1943936,
+    "daily_1cam_jpeg_gb": 1612.43136,
+    "daily_8cam_jpeg_gb": 12899.45088,
+    "daily_1cam_raw_gb": 16124.3136,
+    "transfer": [
+      {
+        "link_mbps": 10.0,
+        "jpeg": {
+          "link_mbps": 10.0,
+          "transfer_ms": 497.664,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 562.664,
+          "effective_fps": 1.7772596078654401
+        },
+        "raw": {
+          "link_mbps": 10.0,
+          "transfer_ms": 4976.639999999999,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 5041.639999999999,
+          "effective_fps": 0.19834815655223303
+        }
+      },
+      {
+        "link_mbps": 100.0,
+        "jpeg": {
+          "link_mbps": 100.0,
+          "transfer_ms": 49.766400000000004,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 114.7664,
+          "effective_fps": 8.713351642989586
+        },
+        "raw": {
+          "link_mbps": 100.0,
+          "transfer_ms": 497.664,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 562.664,
+          "effective_fps": 1.7772596078654401
+        }
+      },
+      {
+        "link_mbps": 1000.0,
+        "jpeg": {
+          "link_mbps": 1000.0,
+          "transfer_ms": 4.97664,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 69.97664,
+          "effective_fps": 14.290483224115933
+        },
+        "raw": {
+          "link_mbps": 1000.0,
+          "transfer_ms": 49.766400000000004,
+          "rtt_ms": 40.0,
+          "cloud_inference_ms": 25.0,
+          "total_ms": 114.7664,
+          "effective_fps": 8.713351642989586
+        }
+      }
+    ],
+    "edge_local_ms": 33.0,
+    "edge_vs_cloud_10m_jpeg_speedup": 17.050424242424242,
+    "edge_vs_cloud_10m_raw_speedup": 152.77696969696967,
+    "model_upload_30mb_s": {
+      "10": 24.0,
+      "100": 2.4,
+      "1000": 0.24
+    }
+  },
+  "energy": {
+    "battery_mah": 10000.0,
+    "battery_v": 3.7,
+    "battery_wh": 37.0,
+    "battery_j": 133200.0,
+    "active_w": 3.0,
+    "sleep_w": 0.05,
+    "duty_fraction": 0.1,
+    "average_w": 0.34500000000000003,
+    "hours_at_active_w": 12.333333333333334,
+    "hours_at_average_w": 107.24637681159419,
+    "days_at_average_w": 4.4685990338164245,
+    "kwh_per_year": 3.0222
+  },
+  "full_memory_check": {
+    "total_mib": 256,
+    "os_runtime_io_mib": 104,
+    "available_before_headroom_mib": 152,
+    "detector_fp32_free_mib": 12.55908203125,
+    "detector_int8_free_mib": 117.1397705078125
+  },
+  "worksheet": [
+    {
+      "id": "warehouse_robot",
+      "title": "Warehouse safety camera, 20 mobile robots",
+      "scores": {
+        "L": 2,
+        "B": 2,
+        "P": 1,
+        "R": 1,
+        "S": 1
+      },
+      "total": 7,
+      "decision": "edge",
+      "model": "Detector-D",
+      "deploy_dtype": "INT8",
+      "fit": {
+        "INT8": {
+          "dtype": "INT8",
+          "weights_mib": 28.6102294921875,
+          "activations_mib": 6.25,
+          "total_mib": 34.8602294921875,
+          "fits": true,
+          "headroom_mib": 85.1397705078125,
+          "overflow_mib": 0.0
+        },
+        "FP32": {
+          "dtype": "FP32",
+          "weights_mib": 114.44091796875,
+          "activations_mib": 25.0,
+          "total_mib": 139.44091796875,
+          "fits": false,
+          "headroom_mib": -19.44091796875,
+          "overflow_mib": 19.44091796875
+        }
+      }
+    },
+    {
+      "id": "crop_camera",
+      "title": "Solar crop-monitoring camera, 200 field nodes",
+      "scores": {
+        "L": 1,
+        "B": 2,
+        "P": 1,
+        "R": 2,
+        "S": 2
+      },
+      "total": 8,
+      "decision": "edge",
+      "model": "CIFAR10CNN",
+      "deploy_dtype": "INT8",
+      "fit": {
+        "INT8": {
+          "dtype": "INT8",
+          "weights_mib": 0.6356601715087891,
+          "activations_mib": 0.0625,
+          "total_mib": 0.6981601715087891,
+          "fits": true,
+          "headroom_mib": 119.30183982849121,
+          "overflow_mib": 0.0
+        },
+        "FP32": {
+          "dtype": "FP32",
+          "weights_mib": 2.5426406860351562,
+          "activations_mib": 0.25,
+          "total_mib": 2.7926406860351562,
+          "fits": true,
+          "headroom_mib": 117.20735931396484,
+          "overflow_mib": 0.0
+        }
+      }
+    },
+    {
+      "id": "clinic_screening",
+      "title": "Clinic image triage, 5 sites, sensitive images",
+      "scores": {
+        "L": 1,
+        "B": 1,
+        "P": 2,
+        "R": 0,
+        "S": 1
+      },
+      "total": 5,
+      "decision": "hybrid",
+      "model": null,
+      "deploy_dtype": null
+    },
+    {
+      "id": "archive_analytics",
+      "title": "Archived drone imagery analytics",
+      "scores": {
+        "L": 0,
+        "B": 0,
+        "P": 0,
+        "R": 0,
+        "S": 0
+      },
+      "total": 0,
+      "decision": "cloud",
+      "model": null,
+      "deploy_dtype": null
+    }
+  ]
+}

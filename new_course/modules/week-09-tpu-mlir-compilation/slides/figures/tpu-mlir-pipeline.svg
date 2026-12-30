@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">Week 9 TPU-MLIR CV181x pipeline: commands, artifacts, and gates</title>
+  <desc id="desc">TinyCNN FP32 ONNX flows through model_transform to MLIR and reference NPZ files, run_calibration to a calibration table, and model_deploy to an INT8 cvimodel and tensor info. A BF16 branch skips calibration. Week 10 runs the cvimodel with cviruntime on the SG2002 NPU.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .title { font-size: 29px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .h { font-size: 18px; font-weight: 700; }
+      .body { font-size: 14px; fill: #334155; }
+      .mono { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 11.5px; fill: #1e293b; }
+      .file { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 11.5px; font-weight: 700; fill: #1d4ed8; }
+      .good { font-size: 12.5px; font-weight: 700; fill: #0f766e; }
+      .warn { font-size: 13.5px; font-weight: 700; fill: #b45309; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="640" fill="#f8fafc"/>
+  <text x="40" y="48" class="t title">The TPU-MLIR CV181x pipeline: commands, artifacts, and gates</text>
+  <text x="40" y="76" class="t sub">Week 9 compiles the Week 8 ONNX model on a host; Week 10 runs the .cvimodel on the SG2002 NPU.</text>
+
+  <!-- Input -->
+  <rect x="32" y="118" width="196" height="216" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="50" y="148" class="t h">Input · Week 8</text>
+  <text x="50" y="178" class="t file">tinycnn_fp32.onnx</text>
+  <text x="50" y="204" class="t body">FP32 graph, opset 17</text>
+  <text x="50" y="226" class="t body">input (1,1,28,28) gray</text>
+  <text x="50" y="248" class="t body">output logits (1,10)</text>
+  <text x="50" y="280" class="t body">10 nodes · 5 op types</text>
+  <text x="50" y="302" class="t body">425,503 bytes</text>
+  <text x="50" y="322" class="t body">105,866 parameters</text>
+
+  <line x1="232" y1="226" x2="268" y2="226" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 1 -->
+  <rect x="274" y="104" width="300" height="244" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="292" y="134" class="t h">1 · model_transform.py</text>
+  <text x="292" y="160" class="t mono">--input_shapes [[1,1,28,28]]</text>
+  <text x="292" y="180" class="t mono">--mean 33.3285</text>
+  <text x="292" y="200" class="t mono">--scale 0.012728233</text>
+  <text x="292" y="220" class="t mono">--pixel_format gray</text>
+  <text x="292" y="240" class="t mono">--test_input test_0.png</text>
+  <text x="292" y="260" class="t mono">--test_result tinycnn_top.npz</text>
+  <text x="292" y="280" class="t mono">--mlir tinycnn.mlir</text>
+  <rect x="288" y="296" width="272" height="38" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="298" y="313" class="t good">7/7 layers PASSED · 2 EQUAL, 5 CLOSE</text>
+  <text x="298" y="329" class="t body">FP32 MLIR vs ONNX reference on test_0</text>
+
+  <line x1="578" y1="226" x2="614" y2="226" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="620" y="104" width="284" height="244" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="638" y="134" class="t h">2 · run_calibration.py</text>
+  <text x="638" y="160" class="t mono">--dataset calib</text>
+  <text x="638" y="180" class="t mono">--input_num 100</text>
+  <text x="638" y="200" class="t mono">-o tinycnn_cali_table</text>
+  <text x="638" y="226" class="t body">120 raw 28×28 PNGs; 100 sampled</text>
+  <text x="638" y="248" class="t body">preprocessing taken from MLIR</text>
+  <text x="638" y="270" class="t body">KL threshold method, 2048 bins</text>
+  <text x="638" y="292" class="t file">tinycnn_cali_table · 796 B</text>
+  <text x="638" y="316" class="t body">8 ops; input threshold 2.8214865</text>
+  <text x="638" y="338" class="t body">qscale = threshold / 127</text>
+
+  <line x1="908" y1="226" x2="944" y2="226" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="950" y="104" width="298" height="244" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="968" y="134" class="t h">3 · model_deploy.py</text>
+  <text x="968" y="160" class="t mono">--processor cv181x</text>
+  <text x="968" y="180" class="t mono">--quantize INT8</text>
+  <text x="968" y="200" class="t mono">--calibration_table tinycnn_cali_table</text>
+  <text x="968" y="220" class="t mono">--test_input tinycnn_in_f32.npz</text>
+  <text x="968" y="240" class="t mono">--test_reference tinycnn_top.npz</text>
+  <text x="968" y="260" class="t mono">--tolerance 0.85,0.45</text>
+  <text x="968" y="280" class="t mono">--model tinycnn_cv181x_int8.cvimodel</text>
+  <rect x="964" y="294" width="270" height="54" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="974" y="311" class="t good">gates PASSED (INT8)</text>
+  <text x="974" y="327" class="t body">cos 0.999923 · euc 0.982147</text>
+  <text x="974" y="342" class="t body">final logits output is FP32</text>
+
+  <!-- Artifacts row under step 1 -->
+  <rect x="274" y="368" width="300" height="84" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="290" y="392" class="t h">Artifacts from transform</text>
+  <text x="290" y="414" class="t mono">tinycnn.mlir · tinycnn_in_f32.npz</text>
+  <text x="290" y="436" class="t mono">tinycnn_top.npz</text>
+
+  <!-- BF16 branch -->
+  <rect x="620" y="368" width="284" height="132" rx="12" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="638" y="392" class="t h">BF16 comparison branch</text>
+  <text x="638" y="414" class="t mono">model_deploy.py --quantize BF16</text>
+  <text x="638" y="434" class="t mono">--processor cv181x (no cali table)</text>
+  <text x="638" y="460" class="t file">tinycnn_cv181x_bf16.cvimodel</text>
+  <text x="638" y="482" class="t body">217,624 B · accuracy fallback</text>
+
+  <!-- Outputs under step 3 -->
+  <rect x="950" y="368" width="298" height="132" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="968" y="392" class="t h">INT8 package · 111,984 B</text>
+  <text x="968" y="414" class="t file">tinycnn_cv181x_int8.cvimodel</text>
+  <text x="968" y="436" class="t mono">tinycnn_cv181x_int8_tensor_info.txt</text>
+  <text x="968" y="460" class="t body">weights + biases + cmdbuf + I/O metadata</text>
+  <text x="968" y="482" class="t body">platform header: cv181x</text>
+
+  <!-- Week 10 box -->
+  <rect x="32" y="520" width="1216" height="86" rx="14" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="52" y="550" class="t h">Week 10 · on-board execution (not run in Week 9)</text>
+  <text x="52" y="574" class="t body">Copy the .cvimodel to the LicheeRV Nano · cviruntime C API: CVI_NN_RegisterModel -> CVI_NN_GetInputOutputTensors -> CVI_NN_Forward -> CVI_NN_CleanupModel</text>
+  <text x="52" y="596" class="t warn">Simulator/compiler accuracy is verified here; on-board latency, FPS, and memory must be measured in Week 10.</text>
+</svg>

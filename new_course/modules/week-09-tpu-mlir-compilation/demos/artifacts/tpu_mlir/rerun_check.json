@@ -1,0 +1,89 @@
+{
+  "docker_rebuild_performed": true,
+  "image": "sophgo/tpuc_dev:v3.4",
+  "tpu_mlir": "v1.28.1-20260429",
+  "note": "Docker rebuild on a host; not an on-board LicheeRV Nano measurement.",
+  "steps": {
+    "model_transform": {
+      "exit_code": 0,
+      "seconds": 2.96
+    },
+    "run_calibration": {
+      "exit_code": 0,
+      "seconds": 1.81
+    },
+    "deploy_int8": {
+      "exit_code": 0,
+      "seconds": 0.86
+    },
+    "deploy_bf16": {
+      "exit_code": 0,
+      "seconds": 0.98
+    }
+  },
+  "timings_s": {
+    "model_transform": 2.96,
+    "run_calibration": 1.81,
+    "deploy_int8": 0.86,
+    "deploy_bf16": 0.98,
+    "one_image": 0.45
+  },
+  "model_transform": {
+    "layers_compared": 7,
+    "passed": 7,
+    "failed": 0,
+    "equal": 2,
+    "close": 5,
+    "similar": 0,
+    "npz_compare_passed": true,
+    "min_similarity_line": "min_similiarity = (1.0, 1.0, inf)"
+  },
+  "calibration": {
+    "sample_number": 100,
+    "method": "['kl']",
+    "histogram_number": 2048,
+    "tune_number": 5,
+    "thresholds_match_archived": true,
+    "input_threshold": 2.8214865
+  },
+  "sizes": {
+    "int8_cvimodel": 111984,
+    "bf16_cvimodel": 217624,
+    "cali_table": 796,
+    "mlir": 4160
+  },
+  "sizes_match_archived": true,
+  "deploy_gates": {
+    "int8": {
+      "passed_gates": 2,
+      "gate_lines": [
+        "min_similiarity = (0.9999231100082397, 0.9821474184705336, 35.12455940246582)",
+        "min_similiarity = (1.0, 1.0, inf)"
+      ]
+    },
+    "bf16": {
+      "passed_gates": 2,
+      "gate_lines": [
+        "min_similiarity = (0.9999970197677612, 0.9959854354129887, 48.29529285430908)",
+        "min_similiarity = (1.0, 1.0, inf)"
+      ]
+    }
+  },
+  "single_image": {
+    "argmax": {
+      "int8": 7,
+      "bf16": 7,
+      "fp32": 7
+    },
+    "max_abs_diff_vs_fp32": {
+      "int8": 0.203034,
+      "bf16": 0.055964
+    }
+  },
+  "commands": {
+    "model_transform": "model_transform.py --model_name tinycnn --model_def tinycnn_fp32.onnx --input_shapes [[1,1,28,28]] --mean 33.3285 --scale 0.012728233 --pixel_format gray --test_input test_0.png --test_result tinycnn_top.npz --mlir tinycnn.mlir",
+    "run_calibration": "run_calibration.py tinycnn.mlir --dataset calib --input_num 100 -o tinycnn_cali_table",
+    "deploy_int8": "model_deploy.py --mlir tinycnn.mlir --quantize INT8 --calibration_table tinycnn_cali_table --processor cv181x --test_input tinycnn_in_f32.npz --test_reference tinycnn_top.npz --tolerance 0.85,0.45 --model tinycnn_cv181x_int8.cvimodel",
+    "deploy_bf16": "model_deploy.py --mlir tinycnn.mlir --quantize BF16 --processor cv181x --test_input tinycnn_in_f32.npz --test_reference tinycnn_top.npz --tolerance 0.85,0.45 --model tinycnn_cv181x_bf16.cvimodel"
+  }
+}

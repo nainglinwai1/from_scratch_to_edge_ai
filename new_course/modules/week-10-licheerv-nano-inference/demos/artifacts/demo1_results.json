@@ -1,0 +1,113 @@
+{
+  "demo": "week10_demo_1_camera_to_npu_pipeline",
+  "execution": "host_simulator",
+  "note": "Runs on laptop CPU with ONNX Runtime. Latencies are NOT LicheeRV Nano or SG2002 NPU measurements.",
+  "seed": 42,
+  "library_versions": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "opencv": "4.6.0",
+    "onnxruntime": "1.20.1"
+  },
+  "model": {
+    "onnx": "tinycnn_fp32.onnx",
+    "onnx_bytes": 425503,
+    "input_name": "input",
+    "input_shape": [
+      1,
+      1,
+      28,
+      28
+    ],
+    "output_name": "logits"
+  },
+  "frames": {
+    "count": 200,
+    "source": "MNIST test indices 0-199",
+    "labels_csv": "artifacts/sample_frames/labels.csv"
+  },
+  "preprocessing": {
+    "mean": 0.1307,
+    "std": 0.3081,
+    "layout": "NCHW",
+    "dtype": "float32",
+    "color": "grayscale",
+    "camera_path_parity_max_abs_diff": 0.0
+  },
+  "accuracy": {
+    "correct": 199,
+    "total": 200,
+    "percent": 99.5
+  },
+  "preprocessing_failure_variants": [
+    {
+      "variant": "correct contract",
+      "correct": 199,
+      "total": 200,
+      "accuracy_percent": 99.5
+    },
+    {
+      "variant": "raw 0..255",
+      "correct": 196,
+      "total": 200,
+      "accuracy_percent": 98.0
+    },
+    {
+      "variant": "divide by 255 only",
+      "correct": 192,
+      "total": 200,
+      "accuracy_percent": 96.0
+    },
+    {
+      "variant": "wrong stats mean=0.5 std=0.5",
+      "correct": 148,
+      "total": 200,
+      "accuracy_percent": 74.0
+    },
+    {
+      "variant": "transpose H and W",
+      "correct": 21,
+      "total": 200,
+      "accuracy_percent": 10.5
+    },
+    {
+      "variant": "horizontal flip",
+      "correct": 81,
+      "total": 200,
+      "accuracy_percent": 40.5
+    }
+  ],
+  "host_stage_latency_ms": {
+    "capture_sim": {
+      "mean_ms": 0.07499304000000001,
+      "p50_ms": 0.035707,
+      "p95_ms": 0.0392123
+    },
+    "preprocess_cv": {
+      "mean_ms": 0.010261359999999999,
+      "p50_ms": 0.010072000000000001,
+      "p95_ms": 0.0114635
+    },
+    "ort_inference": {
+      "mean_ms": 0.10194158,
+      "p50_ms": 0.041800500000000004,
+      "p95_ms": 0.0448395
+    },
+    "postprocess": {
+      "mean_ms": 0.00788414,
+      "p50_ms": 0.0075084999999999995,
+      "p95_ms": 0.009939
+    },
+    "total": {
+      "mean_ms": 0.19508012,
+      "p50_ms": 0.0952,
+      "p95_ms": 0.10417584999999999
+    }
+  },
+  "host_latency_protocol": {
+    "warmup": 10,
+    "timed": 100,
+    "batch": 1,
+    "timer": "time.perf_counter_ns"
+  }
+}

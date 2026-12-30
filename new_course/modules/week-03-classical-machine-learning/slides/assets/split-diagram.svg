@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="title desc">
+  <title id="title">Train, validation, and test split</title>
+  <desc id="desc">The 350 students are split into 280 training rows and 70 test rows reserved from fitting and previewed in Session 1. The 280 training rows are split again into 196 training rows and 84 validation rows; the test rows give one final estimate after validation.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="370" fill="#ffffff"/>
+  <g font-family="Segoe UI, Noto Sans, Liberation Sans, Arial, sans-serif" text-anchor="middle">
+    <text x="40" y="30" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">First split: 80% train / 20% test, stratified on Pass</text>
+    <!-- Top bar: 350 rows -->
+    <rect x="40" y="44" width="894" height="58" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="487" y="70" font-size="21" font-weight="700" fill="#0f172a">Training rows: 280 (80%)</text>
+    <text x="487" y="92" font-size="16" fill="#334155">used for training and validation</text>
+    <rect x="936" y="44" width="224" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="1048" y="70" font-size="21" font-weight="700" fill="#0f172a">Test rows: 70 (20%)</text>
+    <text x="1048" y="92" font-size="16" fill="#334155">reserved from fitting</text>
+    <!-- arrow down -->
+    <line x1="487" y1="106" x2="487" y2="154" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="505" y="136" text-anchor="start" font-size="16" fill="#334155">split the training rows again (70/30), stratified</text>
+    <!-- Second bar: 280 rows -->
+    <rect x="40" y="164" width="624" height="66" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+    <text x="352" y="192" font-size="21" font-weight="700" fill="#0f172a">Train part: 196 rows</text>
+    <text x="352" y="216" font-size="16" fill="#334155">fit models and preprocessing here</text>
+    <rect x="666" y="164" width="268" height="66" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-dasharray="7 5"/>
+    <text x="800" y="192" font-size="21" font-weight="700" fill="#0f172a">Validation: 84 rows</text>
+    <text x="800" y="216" font-size="16" fill="#334155">tune model choices</text>
+    <!-- Test reserved annotation -->
+    <rect x="936" y="164" width="224" height="66" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="1048" y="192" font-size="20" font-weight="700" fill="#0f172a">Test: 70 rows</text>
+    <text x="1048" y="216" font-size="16" fill="#334155">final estimate (caveat)</text>
+    <!-- Bottom notes -->
+    <text x="40" y="286" text-anchor="start" font-size="19" fill="#0f172a"><tspan font-weight="700">Why three sets?</tspan> Validation guides choices; the test set gives a final estimate, with the Session 1 preview caveat.</text>
+    <text x="40" y="322" text-anchor="start" font-size="19" fill="#0f172a"><tspan font-weight="700">Rule:</tspan> never fit imputers, encoders, scalers, or model parameters on validation or test rows.</text>
+  </g>
+</svg>

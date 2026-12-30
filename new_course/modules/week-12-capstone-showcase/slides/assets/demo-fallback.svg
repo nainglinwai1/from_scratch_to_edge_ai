@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Demo rehearsal fallback ladder and pre-flight checklist</title>
+  <desc id="desc">Plan A is a live board and camera demo. Plan B is a pre-recorded video of the same run. Plan C is static images plus saved logs. Plan D is the host simulator on a laptop. Pre-flight checklist: charged power and data cable, model and camera connected, demo script and timer, fallback files stored locally.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .plan { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .stage { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 14px; fill: #334155; }
+      .foot { font-size: 15px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#f8fafc"/>
+  <text x="56" y="48" class="t h">Demo fallback ladder: live first, never blank</text>
+  <text x="56" y="78" class="t sub">Rehearse every rung before demo day. Switching to a lower rung is good engineering, not failure.</text>
+
+  <!-- Plan A -->
+  <rect x="56" y="116" width="276" height="176" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <rect x="76" y="132" width="92" height="28" rx="14" fill="#0d9488"/>
+  <text x="122" y="151" text-anchor="middle" class="t plan">PLAN A</text>
+  <text x="76" y="194" class="t stage">Live board demo</text>
+  <text x="76" y="222" class="t body">Board + camera + .cvimodel</text>
+  <text x="76" y="244" class="t body">Fresh frames on the table</text>
+  <text x="76" y="266" class="t body">Full pipeline in real time</text>
+
+  <line x1="334" y1="204" x2="358" y2="204" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Plan B -->
+  <rect x="360" y="116" width="276" height="176" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="380" y="132" width="92" height="28" rx="14" fill="#2563eb"/>
+  <text x="426" y="151" text-anchor="middle" class="t plan">PLAN B</text>
+  <text x="380" y="194" class="t stage">Recorded video</text>
+  <text x="380" y="222" class="t body">Clip of the same demo</text>
+  <text x="380" y="244" class="t body">Stored locally, not streamed</text>
+  <text x="380" y="266" class="t body">Narrate over the footage</text>
+
+  <line x1="638" y1="204" x2="662" y2="204" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Plan C -->
+  <rect x="664" y="116" width="276" height="176" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="684" y="132" width="92" height="28" rx="14" fill="#d97706"/>
+  <text x="730" y="151" text-anchor="middle" class="t plan">PLAN C</text>
+  <text x="684" y="194" class="t stage">Static images + logs</text>
+  <text x="684" y="222" class="t body">Input frame, output frame,</text>
+  <text x="684" y="244" class="t body">latency chart, run JSON</text>
+  <text x="684" y="266" class="t body">Claims backed by saved files</text>
+
+  <line x1="942" y1="204" x2="966" y2="204" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Plan D -->
+  <rect x="968" y="116" width="256" height="176" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <rect x="988" y="132" width="92" height="28" rx="14" fill="#7c3aed"/>
+  <text x="1034" y="151" text-anchor="middle" class="t plan">PLAN D</text>
+  <text x="988" y="194" class="t stage">Host simulator</text>
+  <text x="988" y="222" class="t body">Laptop ONNX pipeline</text>
+  <text x="988" y="244" class="t body">Clearly labelled</text>
+  <text x="988" y="266" class="t body">HOST-SIMULATED</text>
+
+  <!-- Checklist -->
+  <rect x="56" y="326" width="1168" height="62" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="78" y="352" class="t foot" font-weight="700">Pre-flight (T−30 min):</text>
+  <text x="268" y="352" class="t foot">[ ] power + data cable</text>
+  <text x="478" y="352" class="t foot">[ ] board boots, camera seen</text>
+  <text x="724" y="352" class="t foot">[ ] .cvimodel hash matches</text>
+  <text x="964" y="352" class="t foot">[ ] fallback files local</text>
+  <text x="78" y="376" class="t foot" font-weight="700">At T−5 min:</text>
+  <text x="268" y="376" class="t foot">[ ] run one live frame</text>
+  <text x="478" y="376" class="t foot">[ ] timer ready (5 + 3 min)</text>
+  <text x="724" y="376" class="t foot">[ ] report numbers match logs</text>
+  <text x="964" y="376" class="t foot">[ ] backup on USB/local disk</text>
+</svg>

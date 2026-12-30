@@ -1,0 +1,66 @@
+{
+  "dataset": "synthetic_metal_defects",
+  "synthetic": true,
+  "description": "80 generated 320x320 JPEG images with 1-2 rendered dent/scratch defects",
+  "seed": 42,
+  "image_size": [
+    320,
+    320
+  ],
+  "classes": [
+    "dent",
+    "scratch"
+  ],
+  "class_ids": {
+    "dent": 0,
+    "scratch": 1
+  },
+  "label_studio_export_sample": "data/metal_defects/labelstudio_export_sample.json",
+  "label_studio_export_note": "Synthetic sample matching Label Studio JSON schema; not produced by the Label Studio UI.",
+  "split_counts": {
+    "train": {
+      "images": 56,
+      "label_files": 56,
+      "objects": 83,
+      "empty_label_files": 0,
+      "per_class": {
+        "dent": 44,
+        "scratch": 39
+      }
+    },
+    "val": {
+      "images": 12,
+      "label_files": 12,
+      "objects": 19,
+      "empty_label_files": 0,
+      "per_class": {
+        "dent": 7,
+        "scratch": 12
+      }
+    },
+    "test": {
+      "images": 12,
+      "label_files": 12,
+      "objects": 18,
+      "empty_label_files": 0,
+      "per_class": {
+        "dent": 9,
+        "scratch": 9
+      }
+    }
+  },
+  "validation": {
+    "ok": true,
+    "problems": [],
+    "duplicates": [],
+    "leakage": []
+  },
+  "box_pixels": {
+    "width_min": 10,
+    "width_median": 32.0,
+    "width_max": 110,
+    "height_min": 9,
+    "height_median": 29.0,
+    "height_max": 95
+  }
+}

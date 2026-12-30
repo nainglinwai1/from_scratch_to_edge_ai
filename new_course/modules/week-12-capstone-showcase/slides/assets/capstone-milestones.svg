@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Capstone milestones and assessment weights</title>
+  <desc id="desc">Four milestones: proposal and dataset plan due end of Week 10 (10 points), working artifact and on-device benchmark due Week 12 Session 1 (20 points), technical report due Week 12 Session 1 (10 points), and demo and presentation in Week 12 Session 2 (10 points). Total 50 points.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .stage { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 15px; fill: #334155; }
+      .week { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .pts { font-size: 15px; font-weight: 700; }
+      .bar { font-size: 15px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" fill="#f8fafc"/>
+  <text x="56" y="44" class="t h">Four milestones, fifty points</text>
+  <text x="56" y="70" class="t sub">Each milestone is a checkpoint and a graded deliverable. The final submission is a package, not a single file.</text>
+
+  <!-- Milestone 1 -->
+  <rect x="56" y="96" width="278" height="190" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <rect x="76" y="110" width="150" height="26" rx="13" fill="#2563eb"/>
+  <text x="151" y="128" text-anchor="middle" class="t week">END OF WEEK 10</text>
+  <text x="76" y="164" class="t stage">1 · Proposal &amp; plan</text>
+  <text x="76" y="190" class="t body">Project brief, dataset plan,</text>
+  <text x="76" y="210" class="t body">success metrics, milestones,</text>
+  <text x="76" y="230" class="t body">risk register</text>
+  <text x="76" y="264" class="t pts" fill="#1d4ed8">10 points · 20%</text>
+
+  <line x1="336" y1="191" x2="356" y2="191" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Milestone 2 -->
+  <rect x="360" y="96" width="278" height="190" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <rect x="380" y="110" width="176" height="26" rx="13" fill="#0d9488"/>
+  <text x="468" y="128" text-anchor="middle" class="t week">WEEK 12 · SESSION 1</text>
+  <text x="380" y="164" class="t stage">2 · Artifact &amp; benchmark</text>
+  <text x="380" y="190" class="t body">Camera → .cvimodel → output;</text>
+  <text x="380" y="210" class="t body">accuracy, latency, memory,</text>
+  <text x="380" y="230" class="t body">thermal/soak evidence</text>
+  <text x="380" y="264" class="t pts" fill="#0f766e">20 points · 40%</text>
+
+  <line x1="640" y1="191" x2="660" y2="191" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Milestone 3 -->
+  <rect x="664" y="96" width="278" height="190" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <rect x="684" y="110" width="176" height="26" rx="13" fill="#0f766e"/>
+  <text x="772" y="128" text-anchor="middle" class="t week">WEEK 12 · SESSION 1</text>
+  <text x="684" y="164" class="t stage">3 · Technical report</text>
+  <text x="684" y="190" class="t body">Model card, dataset card,</text>
+  <text x="684" y="210" class="t body">calibration record, conversion</text>
+  <text x="684" y="230" class="t body">log, benchmark report</text>
+  <text x="684" y="264" class="t pts" fill="#0f766e">10 points · 20%</text>
+
+  <line x1="944" y1="191" x2="964" y2="191" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Milestone 4 -->
+  <rect x="968" y="96" width="256" height="190" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <rect x="988" y="110" width="176" height="26" rx="13" fill="#d97706"/>
+  <text x="1076" y="128" text-anchor="middle" class="t week">WEEK 12 · SESSION 2</text>
+  <text x="988" y="164" class="t stage">4 · Demo &amp; defense</text>
+  <text x="988" y="190" class="t body">5-minute live demo +</text>
+  <text x="988" y="210" class="t body">3-minute Q&amp;A, peer review,</text>
+  <text x="988" y="230" class="t body">fallback plan ready</text>
+  <text x="988" y="264" class="t pts" fill="#b45309">10 points · 20%</text>
+
+  <!-- Weight bar -->
+  <rect x="56" y="310" width="240" height="36" rx="8" fill="#2563eb"/>
+  <text x="176" y="334" text-anchor="middle" class="t bar">Proposal · 10</text>
+  <rect x="296" y="310" width="480" height="36" rx="8" fill="#0d9488"/>
+  <text x="536" y="334" text-anchor="middle" class="t bar">Working artifact + on-device benchmark · 20</text>
+  <rect x="776" y="310" width="240" height="36" rx="8" fill="#0f766e"/>
+  <text x="896" y="334" text-anchor="middle" class="t bar">Report · 10</text>
+  <rect x="1016" y="310" width="208" height="36" rx="8" fill="#d97706"/>
+  <text x="1120" y="334" text-anchor="middle" class="t bar">Demo · 10</text>
+</svg>

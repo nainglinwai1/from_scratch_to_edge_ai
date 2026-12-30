@@ -1,0 +1,19 @@
+TPU-MLIR v1.28.1-20260429
+2026/12/30 10:14:30 - INFO :
+  load_config Preprocess args :
+	resize_dims           : [28, 28]
+	keep_aspect_ratio     : False
+	keep_ratio_mode       : letterbox
+	pad_value             : 0
+	pad_type              : center
+	input_dims            : [28, 28]
+	--------------------------
+	mean                  : [33.3285]
+	scale                 : [0.012728233]
+	--------------------------
+	pixel_format          : gray
+	channel_format        : nchw
+	yuv_type              :
+input_num = 100, ref = 100
+real input_num = 100
+auto tune end, run time:0.05611872673034668

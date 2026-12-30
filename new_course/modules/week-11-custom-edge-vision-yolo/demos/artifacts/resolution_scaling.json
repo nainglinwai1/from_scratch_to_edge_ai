@@ -1,0 +1,76 @@
+{
+  "table": [
+    {
+      "name": "input pixels",
+      "value_320": 102400.0,
+      "value_640": 409600.0,
+      "ratio_640_over_320": 4.0,
+      "unit": "pixels"
+    },
+    {
+      "name": "anchors (output N)",
+      "value_320": 2100.0,
+      "value_640": 8400.0,
+      "ratio_640_over_320": 4.0,
+      "unit": "anchors"
+    },
+    {
+      "name": "FLOPs (GFLOPs)",
+      "value_320": 1.5979,
+      "value_640": 6.4377,
+      "ratio_640_over_320": 4.0289,
+      "unit": "GFLOPs"
+    },
+    {
+      "name": "ONNX file (MB)",
+      "value_320": 10.5005,
+      "value_640": 10.5762,
+      "ratio_640_over_320": 1.0072,
+      "unit": "MB"
+    },
+    {
+      "name": "host ORT median (ms)",
+      "value_320": 6.717,
+      "value_640": 25.079,
+      "ratio_640_over_320": 3.7337,
+      "unit": "ms"
+    },
+    {
+      "name": "host ORT p95 (ms)",
+      "value_320": 7.004,
+      "value_640": 26.206,
+      "ratio_640_over_320": 3.7416,
+      "unit": "ms"
+    }
+  ],
+  "io_tensors": [
+    {
+      "input": "320x320",
+      "uint8_input_bytes": 307200,
+      "anchors": 2100,
+      "fp32_output_bytes": 50400
+    },
+    {
+      "input": "640x640",
+      "uint8_input_bytes": 1228800,
+      "anchors": 8400,
+      "fp32_output_bytes": 201600
+    }
+  ],
+  "published_gflops_640": 6.5,
+  "measured_640_over_published": 0.9904,
+  "stride": 32,
+  "valid_imgsz": {
+    "320": true,
+    "480": true,
+    "300": false,
+    "300_rounded_up_to": 320
+  },
+  "params_after_2class": 2605126,
+  "small_object_validation": {
+    "width_min_px": 10.0,
+    "width_median_px": 38.0,
+    "height_min_px": 14.0,
+    "height_median_px": 25.0
+  }
+}

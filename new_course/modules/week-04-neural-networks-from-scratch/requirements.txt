@@ -1,0 +1,14 @@
+# Week 4 — Neural Networks from Scratch
+# Runtime dependencies, tested with Python 3.12:
+#   numpy 1.26.4 · matplotlib 3.10.9 · ipykernel 7.4.0
+#   (notebooks executed with nbclient 0.11.0; jupyter/notebook are listed for
+#   local notebook use and are not needed for headless execution)
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+# No deep-learning framework is required: every network in Week 4 is written
+# in NumPy. PyTorch is introduced in Week 5.
+numpy>=1.24,<2.0
+matplotlib>=3.6,<4.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0

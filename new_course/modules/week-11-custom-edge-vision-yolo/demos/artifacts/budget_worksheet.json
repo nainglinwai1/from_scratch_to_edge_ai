@@ -1,0 +1,50 @@
+{
+  "assumptions": {
+    "peak_tops_int8": 1.0,
+    "peak_gflops": 1000.0,
+    "frame_rate_fps": 30,
+    "frame_budget_ms": 33.33,
+    "flop_equals_one_operation": true,
+    "disclaimer": "Arithmetic budget only; not a board measurement. Excludes preprocessing, NMS, camera, display."
+  },
+  "arithmetic_time_ms": {
+    "320x320": {
+      "util_100pct_ms": 1.6,
+      "util_50pct_ms": 3.2,
+      "util_25pct_ms": 6.39,
+      "util_10pct_ms": 15.98,
+      "host_ort_median_ms": 6.717
+    },
+    "640x640": {
+      "util_100pct_ms": 6.44,
+      "util_50pct_ms": 12.88,
+      "util_25pct_ms": 25.75,
+      "util_10pct_ms": 64.38,
+      "host_ort_median_ms": 25.079
+    }
+  },
+  "memory": {
+    "board_total_mib": 256,
+    "note": "Board total is 256 MiB (vendor label '256 MB'), shared with Linux and runtime.",
+    "known_items_bytes": {
+      "fp32_onnx_file": 10500507,
+      "int8_weight_payload_estimate": 2603636,
+      "input_uint8_320x320x3": 307200,
+      "input_uint8_640x640x3": 1228800,
+      "output_fp32_320": 50400,
+      "output_fp32_640": 201600
+    },
+    "must_measure_on_board": [
+      "compiled .cvimodel size including scales/metadata",
+      "peak activation memory (scales with resolution)",
+      "cviruntime process overhead and camera/display buffers",
+      "Linux baseline memory use"
+    ]
+  },
+  "host_ort_measured": {
+    "320_median_ms": 6.717,
+    "320_p95_ms": 7.004,
+    "640_median_ms": 25.079,
+    "640_p95_ms": 26.206
+  }
+}

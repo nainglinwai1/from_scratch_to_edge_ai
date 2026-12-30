@@ -1,0 +1,3 @@
+model_variant,evidence_source,split,images,correct,accuracy_pct,evidence_label
+"TinyCNN FP32 (PyTorch, host)",Week 9 verified host evaluation,"MNIST test, first 2,000 images",2000,1956,97.8,VERIFIED-WEEK9-SIMULATOR (not board)
+TinyCNN INT8 .cvimodel (TPU-MLIR simulator),Week 9 verified TPU simulator evaluation,"MNIST test, first 2,000 images",2000,1955,97.75,VERIFIED-WEEK9-SIMULATOR (not board)

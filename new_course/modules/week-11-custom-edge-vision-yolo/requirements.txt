@@ -1,0 +1,23 @@
+# Week 11 — Custom Edge Vision App: Data → YOLO → NPU
+# Runtime dependencies, tested with Python 3.12 on the reference laptop:
+#   ultralytics 8.4.265 · torch 2.13.0+cu130 · torchvision 0.28.0
+#   onnx 1.17.0 · onnxruntime 1.20.1 (CPUExecutionProvider) · numpy 1.26.4
+#   opencv-python 4.11.0 · matplotlib 3.10.9 · Pillow 10.2.0
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+# GPU is optional for Demos 1 and 3 and for the exercises' export/audit; Demo 2
+# and Exercise 2 train faster with CUDA (CPU fallback works). The notebooks set
+# YOLO_AUTOINSTALL=False before importing Ultralytics so it cannot upgrade
+# packages behind your back; install onnxruntime explicitly as listed below.
+ultralytics>=8.4,<8.5
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+onnx>=1.16,<1.19
+onnxruntime>=1.18,<1.22
+numpy>=1.24,<2.0
+opencv-python>=4.8,<5.0
+matplotlib>=3.6,<4.0
+pillow>=10.0,<12.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0

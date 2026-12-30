@@ -1,0 +1,792 @@
+{
+  "experiment": "Week 9 TPU-MLIR compilation and simulator validation of TinyCNN for the SG2002/CV181x NPU path",
+  "provenance": {
+    "canonical_verified_package": "Course Director verified run, 2026-12-30; artifacts shipped in this folder",
+    "independent_rerun": "Re-run 2026-12-30 with the same Docker image and TPU-MLIR venv; model_transform (7/7), calibration table thresholds, both cvimodel sizes, and 2,000-image simulator accuracies matched the verified package; cleaned logs in logs/",
+    "on_board_execution": false,
+    "statement": "All accuracy and latency-like results here are compiler or TPU simulator results on a host; no LicheeRV Nano hardware was used. Simulator results are not on-board latency measurements."
+  },
+  "environment": {
+    "tpu_mlir": "v1.28.1-20260429 (tpu_mlir[onnx]==1.28.1, Python 3.10.12 in container)",
+    "docker_image": "sophgo/tpuc_dev:v3.4",
+    "container_packages_observed": {
+      "onnx": "1.14.1",
+      "onnxruntime": "1.16.3",
+      "onnxsim": "0.4.17",
+      "numpy": "1.24.3",
+      "torch": "2.14.1+cpu",
+      "psutil": "7.2.2"
+    },
+    "host_lab_stack": {
+      "python": "3.12.3",
+      "onnx": "1.17.0",
+      "onnxruntime": "1.20.1",
+      "numpy": "1.26.4",
+      "matplotlib": "3.10.9",
+      "Pillow": "10.2.0"
+    },
+    "device_note": "SG2002 NPU rated 1 TOPS INT8; board execution requires LicheeRV Nano (Week 10, not run here)."
+  },
+  "model": {
+    "name": "TinyCNN",
+    "params": 105866,
+    "input": {
+      "name": "input",
+      "shape": [
+        1,
+        1,
+        28,
+        28
+      ],
+      "dtype": "float32",
+      "format": "NCHW grayscale"
+    },
+    "output": {
+      "name": "logits",
+      "shape": [
+        1,
+        10
+      ],
+      "dtype": "float32"
+    },
+    "onnx_opset": 17,
+    "onnx_nodes": 10,
+    "onnx_op_types": {
+      "Conv": 2,
+      "Relu": 3,
+      "MaxPool": 2,
+      "Flatten": 1,
+      "Gemm": 2
+    },
+    "theoretical_weight_bytes": {
+      "fp32": 423464,
+      "fp16": 211732,
+      "int8": 105866
+    }
+  },
+  "preprocessing": {
+    "formula": "(pixel - mean) * scale",
+    "mean": 33.3285,
+    "scale": 0.012728233,
+    "pixel_format": "gray",
+    "channel_format": "nchw",
+    "equivalent_recipe": "(p/255 - 0.1307) / 0.3081 for raw 0..255 grayscale pixels",
+    "derivation": {
+      "mean_px": "0.1307 * 255 = 33.3285",
+      "scale": "1 / (255 * 0.3081) = 1 / 78.5655 = 0.012728233"
+    },
+    "raw_range": [
+      0,
+      255
+    ],
+    "normalized_range": [
+      -0.4242129,
+      2.8214865
+    ],
+    "examples": {
+      "p0": -0.4242129,
+      "p128": 1.2050009,
+      "p255": 2.8214867
+    },
+    "warning": "scale is a multiplier, not a divisor; the normalized input contract is what the cvimodel receives in simulator runs"
+  },
+  "commands": {
+    "model_transform": "model_transform.py --model_name tinycnn --model_def tinycnn_fp32.onnx --input_shapes [[1,1,28,28]] --mean 33.3285 --scale 0.012728233 --pixel_format gray --test_input test_0.png --test_result tinycnn_top.npz --mlir tinycnn.mlir",
+    "run_calibration": "run_calibration.py tinycnn.mlir --dataset calib --input_num 100 -o tinycnn_cali_table",
+    "model_deploy_int8": "model_deploy.py --mlir tinycnn.mlir --quantize INT8 --calibration_table tinycnn_cali_table --processor cv181x --test_input tinycnn_in_f32.npz --test_reference tinycnn_top.npz --tolerance 0.85,0.45 --model tinycnn_cv181x_int8.cvimodel",
+    "model_deploy_bf16": "model_deploy.py --mlir tinycnn.mlir --quantize BF16 --processor cv181x --test_input tinycnn_in_f32.npz --test_reference tinycnn_top.npz --tolerance 0.85,0.45 --model tinycnn_cv181x_bf16.cvimodel"
+  },
+  "model_transform_result": {
+    "layers_compared": 7,
+    "passed": 7,
+    "equal": 2,
+    "close": 5,
+    "similar": 0,
+    "failed": 0,
+    "min_similarity": [
+      1.0,
+      1.0,
+      "inf"
+    ],
+    "npz_compare": "PASSED",
+    "test_input": "test_0.png (MNIST test index 0, label 7)",
+    "note": "The layer-by-layer comparison checks the MLIR FP32 graph against the ONNX reference on one preprocessed image."
+  },
+  "calibration": {
+    "dataset": "calib/ (120 raw 28x28 grayscale PNGs, pixel values 0..255)",
+    "input_num": 100,
+    "sample_number": 100,
+    "method": "['kl']",
+    "histogram_number": 2048,
+    "tune_number": 5,
+    "table": "tinycnn_cali_table",
+    "table_bytes": 796,
+    "ops": {
+      "input": {
+        "threshold": 2.8214865,
+        "min": -0.4242129,
+        "max": 2.8214865,
+        "qscale": 0.022216429133858268
+      },
+      "/features/features.1/Relu_output_0_Relu": {
+        "threshold": 4.4593589,
+        "min": -0.0,
+        "max": 4.870863,
+        "qscale": 0.035113062204724405
+      },
+      "/features/features.2/MaxPool_output_0_MaxPool": {
+        "threshold": 4.5794709,
+        "min": -0.0,
+        "max": 4.870863,
+        "qscale": 0.03605882598425197
+      },
+      "/features/features.4/Relu_output_0_Relu": {
+        "threshold": 7.3118972,
+        "min": -0.0,
+        "max": 8.5543261,
+        "qscale": 0.0575739937007874
+      },
+      "/features/features.5/MaxPool_output_0_MaxPool": {
+        "threshold": 8.5543261,
+        "min": -0.0,
+        "max": 8.5543261,
+        "qscale": 0.06735689842519686
+      },
+      "/flatten/Flatten_output_0_Flatten": {
+        "threshold": 8.5543261,
+        "min": -0.0,
+        "max": 8.5543261,
+        "qscale": 0.06735689842519686
+      },
+      "/classifier/classifier.1/Relu_output_0_Relu": {
+        "threshold": 21.8776302,
+        "min": 0.0,
+        "max": 21.8776302,
+        "qscale": 0.17226480472440944
+      },
+      "logits_Gemm": {
+        "threshold": 19.2492561,
+        "min": -16.907093,
+        "max": 19.2492561,
+        "qscale": 0.15156894566929133
+      }
+    },
+    "note": "run_calibration applies the preprocessing stored in the MLIR; the input row matches the normalized tensor range."
+  },
+  "deploy": {
+    "int8": {
+      "processor": "cv181x",
+      "mode": "INT8",
+      "symmetric": true,
+      "calibration_gate_similarity": {
+        "cosine": 0.9999231100082397,
+        "euclidean": 0.9821474184705336,
+        "sqnr_db": 35.12455940246582,
+        "tolerance": "0.85,0.45",
+        "result": "PASSED"
+      },
+      "model_vs_tpu_gate": {
+        "cosine": 1.0,
+        "euclidean": 1.0,
+        "sqnr": "inf",
+        "tolerance": "0.99,0.90",
+        "result": "PASSED (EQUAL)"
+      },
+      "cvimodel": "tinycnn_cv181x_int8.cvimodel",
+      "cvimodel_bytes": 111984,
+      "platform_header": "tinycnn Build at 2026-12-30 10:09:10 For platform cv181x",
+      "tensor_info": "tinycnn_cv181x_int8_tensor_info.txt"
+    },
+    "bf16": {
+      "processor": "cv181x",
+      "mode": "BF16",
+      "calibration_table": null,
+      "calibration_gate_similarity": {
+        "cosine": 0.9999970197677612,
+        "euclidean": 0.9959854354129887,
+        "sqnr_db": 48.29529285430908,
+        "tolerance": "0.85,0.45",
+        "result": "PASSED"
+      },
+      "model_vs_tpu_gate": {
+        "cosine": 1.0,
+        "euclidean": 1.0,
+        "sqnr": "inf",
+        "tolerance": "0.99,0.90",
+        "result": "PASSED (EQUAL)"
+      },
+      "cvimodel": "tinycnn_cv181x_bf16.cvimodel",
+      "cvimodel_bytes": 217624,
+      "tensor_info": "tinycnn_cv181x_bf16_tensor_info.txt"
+    }
+  },
+  "tensor_info_int8": [
+    {
+      "layer_id": 0,
+      "tensor_name": "load_0",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,1,28,28",
+      "lg_idx_slice": "0,1,0,28",
+      "laddr": "4096",
+      "qtype": "int8",
+      "qscale": 0.022216
+    },
+    {
+      "layer_id": 1,
+      "tensor_name": "load_/features/features.1/Relu_output_0_Relu_filter_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 2,
+      "tensor_name": "load_/features/features.1/Relu_output_0_Relu_bias_packed",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 3,
+      "tensor_name": "/features/features.1/Relu_output_0_Relu",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,16,28,28",
+      "lg_idx_slice": "0,1,0,28",
+      "laddr": "0",
+      "qtype": "int8",
+      "qscale": 0.036059
+    },
+    {
+      "layer_id": 4,
+      "tensor_name": "/features/features.2/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,16,14,14",
+      "lg_idx_slice": "0,1,0,14",
+      "laddr": "4880",
+      "qtype": "int8",
+      "qscale": 0.036059
+    },
+    {
+      "layer_id": 5,
+      "tensor_name": "load_/features/features.4/Relu_output_0_Relu_filter_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 6,
+      "tensor_name": "load_/features/features.4/Relu_output_0_Relu_bias_packed",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 7,
+      "tensor_name": "/features/features.4/Relu_output_0_Relu",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,32,14,14",
+      "lg_idx_slice": "0,1,0,14",
+      "laddr": "0",
+      "qtype": "int8",
+      "qscale": 0.067357
+    },
+    {
+      "layer_id": 8,
+      "tensor_name": "/features/features.5/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,32,7,7",
+      "lg_idx_slice": "0,1,0,7",
+      "laddr": "8768",
+      "qtype": "int8",
+      "qscale": 0.067357
+    },
+    {
+      "layer_id": 9,
+      "tensor_name": "/features/features.5/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 11,
+      "tensor_name": "/classifier/classifier.1/Relu_output_0_Relu",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "1568",
+      "g_shape": "1,64,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "int8",
+      "qscale": 0.172265
+    },
+    {
+      "layer_id": 12,
+      "tensor_name": "logits_Gemm",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "0",
+      "g_shape": "1,10,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "int8",
+      "qscale": 0.151569
+    },
+    {
+      "layer_id": 13,
+      "tensor_name": "logits_Gemm_f32",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "4398046511104",
+      "g_shape": "1,10,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "fp32",
+      "qscale": 1.0
+    }
+  ],
+  "tensor_info_bf16": [
+    {
+      "layer_id": 0,
+      "tensor_name": "input/features/features.1/Relu_output_0_Relu_bf16",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "0",
+      "g_shape": "1,1,28,28",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 1,
+      "tensor_name": "load_input/features/features.1/Relu_output_0_Relu_bf16",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,1,28,28",
+      "lg_idx_slice": "0,1,0,28",
+      "laddr": "4096",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 2,
+      "tensor_name": "load_/features/features.1/Relu_output_0_Relu_filter_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 3,
+      "tensor_name": "load_/features/features.1/Relu_output_0_Relu_bias_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 4,
+      "tensor_name": "/features/features.1/Relu_output_0_Relu",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,16,28,28",
+      "lg_idx_slice": "0,1,0,28",
+      "laddr": "0",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 5,
+      "tensor_name": "/features/features.2/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,16,14,14",
+      "lg_idx_slice": "0,1,0,14",
+      "laddr": "8192",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 6,
+      "tensor_name": "load_/features/features.4/Relu_output_0_Relu_filter_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 7,
+      "tensor_name": "load_/features/features.4/Relu_output_0_Relu_bias_reordered",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 8,
+      "tensor_name": "/features/features.4/Relu_output_0_Relu",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,32,14,14",
+      "lg_idx_slice": "0,1,0,14",
+      "laddr": "0",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 9,
+      "tensor_name": "/features/features.5/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": false,
+      "gaddr": "x",
+      "g_shape": "1,32,7,7",
+      "lg_idx_slice": "0,1,0,7",
+      "laddr": "8192",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 10,
+      "tensor_name": "/features/features.5/MaxPool_output_0_MaxPool",
+      "in_group": true,
+      "ignore": true,
+      "gaddr": "x",
+      "g_shape": "x",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "x",
+      "qscale": null
+    },
+    {
+      "layer_id": 12,
+      "tensor_name": "/classifier/classifier.1/Relu_output_0_Relu",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "0",
+      "g_shape": "1,64,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 13,
+      "tensor_name": "logits_Gemm",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "128",
+      "g_shape": "1,10,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "bf16",
+      "qscale": 1.0
+    },
+    {
+      "layer_id": 14,
+      "tensor_name": "logits_Gemm_f32",
+      "in_group": false,
+      "ignore": false,
+      "gaddr": "4398046511104",
+      "g_shape": "1,10,1,1",
+      "lg_idx_slice": "x",
+      "laddr": "x",
+      "qtype": "fp32",
+      "qscale": 1.0
+    }
+  ],
+  "artifacts": {
+    "tinycnn_fp32.onnx": 425503,
+    "tinycnn.mlir": 4160,
+    "tinycnn_cali_table": 796,
+    "tinycnn_cv181x_int8.cvimodel": 111984,
+    "tinycnn_cv181x_bf16.cvimodel": 217624,
+    "tinycnn_cv181x_int8_tensor_info.txt": 1164,
+    "tinycnn_cv181x_bf16_tensor_info.txt": 1312,
+    "tinycnn_in_f32.npz": 3400,
+    "tinycnn_top.npz": 106182,
+    "test_0.png": 254
+  },
+  "simulator_evaluation": {
+    "procedure": "Inside the TPU-MLIR Docker container, loop over test_batch_2000.npz (MNIST test indices 0-1999, ToTensor + Normalize((0.1307,),(0.3081,))) one image at a time and call tpu_mlir.python.tools.model_runner.model_inference({'input': x}, cvimodel); take the last output tensor and argmax. FP32 reference is PyTorch TinyCNN (and ONNX Runtime) on the same 2,000 images.",
+    "dataset": "MNIST test split, indices 0-1999 (2,000 images)",
+    "batch_size": 1,
+    "fp32_pytorch": {
+      "correct": 1956,
+      "total": 2000,
+      "accuracy_percent": 97.8
+    },
+    "int8_cvimodel": {
+      "correct": 1955,
+      "total": 2000,
+      "accuracy_percent": 97.75
+    },
+    "bf16_cvimodel": {
+      "correct": 1955,
+      "total": 2000,
+      "accuracy_percent": 97.75
+    },
+    "delta_int8_vs_fp32_pp": -0.05,
+    "delta_bf16_vs_fp32_pp": -0.05,
+    "int8_differs_from_fp32_predictions": 1,
+    "bf16_differs_from_fp32_predictions": 1,
+    "int8_vs_bf16_differing_predictions": 2,
+    "int8_extra_wrong_indices": [
+      950
+    ],
+    "bf16_extra_wrong_indices": [
+      1364
+    ],
+    "fp32_wrong_indices": [
+      18,
+      211,
+      320,
+      321,
+      340,
+      359,
+      445,
+      449,
+      495,
+      582,
+      659,
+      684,
+      717,
+      844,
+      846,
+      882,
+      947,
+      1014,
+      1033,
+      1039,
+      1112,
+      1181,
+      1206,
+      1226,
+      1232,
+      1247,
+      1260,
+      1299,
+      1319,
+      1326,
+      1378,
+      1393,
+      1500,
+      1522,
+      1530,
+      1621,
+      1641,
+      1681,
+      1709,
+      1717,
+      1754,
+      1878,
+      1901,
+      1955
+    ],
+    "warning": "These accuracies are on the first 2,000 test images; Week 8 full-10k accuracies (98.49% FP32 / 98.44% ORT static INT8) are on a different test subset and are not directly comparable."
+  },
+  "preprocessing_ablation_first_200": {
+    "procedure": "Same simulator loop on MNIST test indices 0-199 for the INT8 cvimodel, once with normalized inputs and once with raw 0..255 pixel values",
+    "int8_normalized_correct": 199,
+    "int8_normalized_accuracy_percent": 99.5,
+    "int8_raw_correct": 189,
+    "int8_raw_accuracy_percent": 94.5,
+    "delta_pp": 5.0,
+    "interpretation": "The compiled model expects the normalized tensor; feeding raw pixels drops accuracy by 5.0 pp on the first 200 images."
+  },
+  "single_image": {
+    "file": "test_0.png",
+    "mnist_test_index": 0,
+    "label": 7,
+    "fp32_logits": [
+      -1.649712,
+      -0.80964,
+      2.35225,
+      2.66519,
+      -7.328034,
+      -1.608959,
+      -12.831989,
+      12.618464,
+      0.177181,
+      3.433798
+    ],
+    "int8_logits": [
+      -1.515625,
+      -0.757812,
+      2.421875,
+      2.578125,
+      -7.125,
+      -1.664062,
+      -12.6875,
+      12.4375,
+      0.151367,
+      3.484375
+    ],
+    "bf16_logits": [
+      -1.632812,
+      -0.796875,
+      2.34375,
+      2.625,
+      -7.3125,
+      -1.609375,
+      -12.8125,
+      12.5625,
+      0.154297,
+      3.421875
+    ],
+    "fp32_argmax": 7,
+    "int8_argmax": 7,
+    "bf16_argmax": 7,
+    "int8_max_abs_diff_vs_fp32": 0.203034,
+    "bf16_max_abs_diff_vs_fp32": 0.055964
+  },
+  "size_comparison": {
+    "onnx_fp32_bytes": 425503,
+    "int8_cvimodel_bytes": 111984,
+    "bf16_cvimodel_bytes": 217624,
+    "ort_static_qdq_onnx_bytes": 116881,
+    "ort_dynamic_int8_onnx_bytes": 113843,
+    "raw_int8_weights_bytes": 105866,
+    "raw_bf16_weights_bytes": 211732,
+    "ratios": {
+      "fp32_onnx_over_int8_cvimodel": 3.7997,
+      "bf16_over_int8_cvimodel": 1.9433,
+      "fp32_onnx_over_bf16_cvimodel": 1.9552,
+      "ort_static_over_int8_cvimodel": 1.0437
+    },
+    "bytes_diffs": {
+      "int8_vs_fp32_saving": 313519,
+      "int8_over_raw_int8_weights": 6118,
+      "bf16_over_raw_bf16_weights": 5892,
+      "ort_static_minus_int8_cvimodel": 4897
+    },
+    "percent": {
+      "int8_smaller_than_fp32_onnx": 73.68,
+      "bf16_larger_than_int8": 94.33,
+      "bf16_smaller_than_fp32_onnx": 48.85,
+      "int8_over_raw_int8_weights": 5.78
+    }
+  },
+  "week08_reference": {
+    "note": "Week 8 results on the full 10,000-image MNIST test set (ONNX Runtime CPU); different test subset and runtime from the Week 9 simulator evaluation.",
+    "fp32": {
+      "file_bytes": 425503,
+      "accuracy_percent": 98.49,
+      "median_ms": 0.0394
+    },
+    "dynamic_int8": {
+      "file_bytes": 113843,
+      "accuracy_percent": 98.48,
+      "median_ms": 0.0592
+    },
+    "static_int8_qdq": {
+      "file_bytes": 116881,
+      "accuracy_percent": 98.44,
+      "median_ms": 0.0236
+    }
+  },
+  "diagnostics": {
+    "wrong_scale_multiplier": {
+      "setup": "model_transform with --scale 78.5655 (the divisor) instead of 0.012728233",
+      "evidence": {
+        "in_f32_min": -2618.47021484375,
+        "in_f32_max": 17415.732421875,
+        "cali_input_threshold": 17415.7324219,
+        "cali_input_qscale": 137.131751
+      },
+      "lesson": "The multiplier/divisor confusion inflates the input range by ~6173x; qscales look huge and the model saturates."
+    },
+    "wrong_processor": {
+      "setup": "model_deploy with --processor cv183x instead of cv181x",
+      "evidence": {
+        "build_result": "SUCCESS (gates passed)",
+        "cvimodel_bytes": 111720,
+        "header_platform": "cv183x"
+      },
+      "lesson": "Compilation succeeds for a valid but wrong chip. On SG2002 the target is cv181x; inspect the platform header and cmd."
+    },
+    "noise_calibration": {
+      "setup": "run_calibration on 100 uniform random-noise 28x28 PNGs (seed 42), then INT8 deploy and 2,000-image simulator evaluation",
+      "evidence": {
+        "sample_number": 100,
+        "input_threshold": 2.8214865,
+        "relu2_threshold": 5.6283722,
+        "classifier_threshold": 12.8305769,
+        "logits_threshold": 9.0142097,
+        "deploy_gates_passed": true,
+        "cvimodel_bytes": 111984,
+        "correct": 1947,
+        "total": 2000,
+        "accuracy_percent": 97.35
+      },
+      "lesson": "Representative calibration data matters: same model, same build gates, but accuracy falls from 97.75% (correct calibration) to 97.35% (-0.40 pp)."
+    },
+    "uppercase_jpg": {
+      "setup": "model_transform --test_input test_0.JPG (uppercase extension)",
+      "evidence": {
+        "result": "AssertionError at model_transform.py model_validate: assert file.endswith('.npy')",
+        "calibration_dataset_uppercase_JPG": "accepted (DataSelector lowercases extensions); a 2-file .JPG folder with --input_num 1 found real input_num = 1"
+      },
+      "lesson": "Use lowercase image extensions for --test_input/--test_reference; calibration folder loader is case-insensitive in this version."
+    }
+  },
+  "caveats": [
+    "Simulator/compiler results only; no LicheeRV Nano on-board latency, FPS, memory, or accuracy was measured in Week 9.",
+    "The 2,000-image subset accuracy (97.80% FP32) is lower than the Week 8 full-10k test accuracy (98.49% FP32); do not mix subsets in one comparison.",
+    "The tolerance gates use one test input and similarity metrics; they do not prove dataset accuracy. Always run a held-out evaluation.",
+    "Rebuilding a cvimodel embeds a build timestamp; same-size binaries can differ byte-for-byte across rebuilds. Compare sizes, gates, and accuracy, not only checksums."
+  ]
+}

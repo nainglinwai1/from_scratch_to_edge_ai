@@ -1,0 +1,34 @@
+2026/12/30 10:20:03 - INFO : TPU-MLIR v1.28.1-20260429
+2026/12/30 10:20:03 - INFO :
+	 _____________________________________________________
+	| preprocess:                                           |
+	|   (x - mean) * scale                                  |
+	'-------------------------------------------------------'
+  config Preprocess args :
+	resize_dims           : same to net input dims
+	keep_aspect_ratio     : False
+	keep_ratio_mode       : letterbox
+	pad_value             : 0
+	pad_type              : center
+	--------------------------
+	mean                  : [33.3285]
+	scale                 : [0.012728233]
+	--------------------------
+	pixel_format          : gray
+	channel_format        : nchw
+	yuv_type              :
+2026/12/30 10:20:05 - INFO : Input_shape assigned
+2026/12/30 10:20:05 - INFO : ConstantFolding finished
+2026/12/30 10:20:05 - INFO : skip_fuse_bn:False
+2026/12/30 10:20:05 - INFO : Onnxsim opt finished
+2026/12/30 10:20:05 - INFO : ConstantFolding finished
+2026/12/30 10:20:05 - INFO : Save mlir file: tinycnn_upper_origin.mlir
+[Running]: tpuc-opt tinycnn_upper_origin.mlir --struct-optimize --shape-infer --canonicalize --extra-optimize -o tinycnn_upper.mlir
+[Success]: tpuc-opt tinycnn_upper_origin.mlir --struct-optimize --shape-infer --canonicalize --extra-optimize -o tinycnn_upper.mlir
+2026/12/30 10:20:05 - INFO : Mlir file generated:tinycnn_upper.mlir
+Traceback (most recent call last):
+  File "/workspace/tpu_env/lib/python3.10/site-packages/tpu_mlir/python/tools/model_transform.py", line 528, in <module>
+    tool.model_validate(args.test_input, args.tolerance, args.excepts, args.test_result,
+  File "/workspace/tpu_env/lib/python3.10/site-packages/tpu_mlir/python/tools/model_transform.py", line 135, in model_validate
+    assert (file.endswith('.npy'))
+AssertionError

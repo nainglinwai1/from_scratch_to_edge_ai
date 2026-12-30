@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Three evidence levels: host simulator, TPU simulator, and board</title>
+  <desc id="desc">Host simulator on a laptop proves pipeline wiring, preprocessing parity, and protocol but not NPU latency or accuracy. TPU simulator compiles and evaluates an INT8 cvimodel on the host; the verified Week 9 example scored 97.75 percent versus 97.80 percent FP32 on 2,000 images with a 111,984 byte cvimodel, but is not on-board latency. Board evidence comes from the LicheeRV Nano running cviruntime and is the only on-device evidence.</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .stage { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 15px; fill: #334155; }
+      .tag { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .good { font-size: 14px; fill: #0f172a; }
+      .limit { font-size: 14px; fill: #7f1d1d; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#f8fafc"/>
+  <text x="56" y="48" class="t h">Three evidence levels — never blur them</text>
+  <text x="56" y="78" class="t sub">A claim may be no stronger than the evidence behind it. Put the level in the table caption, not only the report footer.</text>
+
+  <!-- Host simulator -->
+  <rect x="56" y="108" width="376" height="254" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="78" y="144" class="t stage">Host simulator</text>
+  <text x="78" y="170" class="t body">Laptop CPU · ONNX Runtime · FP32 ONNX</text>
+  <text x="78" y="200" class="t good">+ Pipeline stages connect</text>
+  <text x="78" y="222" class="t good">+ Preprocessing parity is numeric</text>
+  <text x="78" y="244" class="t good">+ Latency protocol is repeatable</text>
+  <text x="78" y="270" class="t limit">− Not the NPU, not a .cvimodel</text>
+  <text x="78" y="292" class="t limit">− No board memory or thermal data</text>
+  <rect x="78" y="314" width="196" height="30" rx="15" fill="#2563eb"/>
+  <text x="176" y="334" text-anchor="middle" class="t tag">REPORT AS: HOST-SIMULATED</text>
+
+  <!-- TPU simulator -->
+  <rect x="452" y="108" width="376" height="254" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="474" y="144" class="t stage">TPU simulator (TPU-MLIR)</text>
+  <text x="474" y="170" class="t body">Host compile + simulated INT8 execution</text>
+  <text x="474" y="200" class="t good">+ Compiler, calibration, operator path</text>
+  <text x="474" y="222" class="t good">+ Accuracy proxy on a test subset</text>
+  <text x="474" y="244" class="t good">Week 9: 97.75% vs 97.80% FP32</text>
+  <text x="474" y="266" class="t body">2,000 MNIST images · −0.05 pp</text>
+  <text x="474" y="288" class="t body">cvimodel: 111,984 B (INT8)</text>
+  <text x="474" y="310" class="t limit">− Not on-board latency or thermal</text>
+  <rect x="474" y="324" width="276" height="30" rx="15" fill="#0d9488"/>
+  <text x="612" y="344" text-anchor="middle" class="t tag">REPORT AS: SIMULATOR (not board)</text>
+
+  <!-- Board -->
+  <rect x="848" y="108" width="376" height="254" rx="14" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="870" y="144" class="t stage">LicheeRV Nano board</text>
+  <text x="870" y="170" class="t body">SG2002 NPU · cviruntime · camera</text>
+  <text x="870" y="200" class="t good">+ On-device latency, FPS, tail</text>
+  <text x="870" y="222" class="t good">+ On-device accuracy / mAP</text>
+  <text x="870" y="244" class="t good">+ Memory, temperature, soak</text>
+  <text x="870" y="270" class="t limit">− Requires board, SDK, .cvimodel</text>
+  <text x="870" y="292" class="t limit">− Board revision and core matter</text>
+  <rect x="870" y="314" width="222" height="30" rx="15" fill="#d97706"/>
+  <text x="981" y="334" text-anchor="middle" class="t tag">REPORT AS: BOARD-VERIFIED</text>
+
+  <text x="640" y="400" text-anchor="middle" class="t sub">When both exist, report both: the simulator explains the model, the board proves the device.</text>
+</svg>

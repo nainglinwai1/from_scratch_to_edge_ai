@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
+  <title id="title">Camera to NPU pipeline stages</title>
+  <desc id="desc">Seven stages: a 160 by 120 BGR camera frame; crop the centred region of interest; convert BGR to grayscale; resize to 28 by 28; normalize to (pixel/255 minus 0.1307) divided by 0.3081 in NCHW float32 layout; run the cvimodel on the NPU to produce logits; postprocess with argmax or top-k; then output to a log file, network stream, display, or GPIO alert. Stage labels match the Demo 1 host simulator and the board runner input contract.</desc>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .stage { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 13px; fill: #334155; }
+      .code { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+      .num { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="430" fill="#f8fafc"/>
+  <text x="48" y="46" class="t h">Camera → preprocess → NPU → postprocess → output</text>
+  <text x="48" y="74" class="t sub">Every stage has a contract. A mismatch between calibration and inference shows up as wrong predictions, not a crash.</text>
+
+  <!-- Stage boxes: 7 across; widths variable -->
+  <rect x="40" y="120" width="160" height="130" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="56" y="148" class="t stage">1 · Capture</text>
+  <text x="56" y="174" class="t body">160×120 BGR</text>
+  <text x="56" y="196" class="t body">MIPI CSI → frame</text>
+  <text x="56" y="222" class="t body">(simulated on host)</text>
+
+  <line x1="200" y1="185" x2="222" y2="185" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <rect x="228" y="120" width="150" height="130" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="244" y="148" class="t stage">2 · Crop</text>
+  <text x="244" y="174" class="t body">centred ROI</text>
+  <text x="244" y="196" class="t body">112×112</text>
+  <text x="244" y="222" class="t body">geometry matters</text>
+
+  <line x1="378" y1="185" x2="400" y2="185" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <rect x="406" y="120" width="160" height="130" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="422" y="148" class="t stage">3 · Colour</text>
+  <text x="422" y="174" class="t body">BGR → gray</text>
+  <text x="422" y="196" class="t body">or BGR → RGB</text>
+  <text x="422" y="222" class="t code">cv2.cvtColor</text>
+
+  <line x1="566" y1="185" x2="588" y2="185" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <rect x="594" y="120" width="154" height="130" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="610" y="148" class="t stage">4 · Resize</text>
+  <text x="610" y="174" class="t body">112 → 28</text>
+  <text x="610" y="196" class="t body">INTER_AREA</text>
+  <text x="610" y="222" class="t body">match training</text>
+
+  <line x1="748" y1="185" x2="770" y2="185" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <rect x="776" y="120" width="184" height="130" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="792" y="148" class="t stage">5 · Normalize</text>
+  <text x="792" y="174" class="t code">(p/255 − 0.1307)</text>
+  <text x="792" y="194" class="t code">/ 0.3081</text>
+  <text x="792" y="220" class="t body">float32 NCHW (1,1,28,28)</text>
+
+  <line x1="960" y1="185" x2="982" y2="185" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <rect x="988" y="120" width="250" height="130" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="1004" y="148" class="t stage">6 · NPU inference</text>
+  <text x="1004" y="174" class="t body">cvimodel on SG2002 NPU</text>
+  <text x="1004" y="196" class="t body">outputs 10 logits</text>
+  <text x="1004" y="222" class="t code">CVI_NN_Forward</text>
+
+  <!-- Postprocess and outputs -->
+  <rect x="776" y="300" width="184" height="90" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="792" y="328" class="t stage">7 · Postprocess</text>
+  <text x="792" y="352" class="t body">argmax / top-k / threshold</text>
+  <text x="792" y="374" class="t body">NMS for detection</text>
+
+  <rect x="988" y="286" width="250" height="116" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>
+  <text x="1004" y="314" class="t stage">Output actions</text>
+  <text x="1004" y="338" class="t body">file / JSONL log</text>
+  <text x="1004" y="360" class="t body">network stream (TCP/UDP/RTSP)</text>
+  <text x="1004" y="382" class="t body">display (DSI) or GPIO / alert</text>
+
+  <line x1="1113" y1="250" x2="1113" y2="284" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+  <line x1="960" y1="345" x2="986" y2="345" stroke="#334155" stroke-width="3" marker-end="url(#a3)"/>
+
+  <!-- bottom summary -->
+  <rect x="40" y="262" width="660" height="140" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="60" y="290" class="t stage">Two parity checks before trusting the pipeline</text>
+  <text x="60" y="318" class="t body">1. Preprocess the same frame on host and board: compare float32 inputs (max abs diff ≤ 1e-6).</text>
+  <text x="60" y="344" class="t body">2. Compare logits / top-1 for a known frame; then measure accuracy on a held-out subset.</text>
+  <text x="60" y="374" class="t body">Demo 1 (host, ORT): 200 frames, 199/200 = 99.50%; parity max abs diff 0.0.</text>
+  <text x="60" y="392" class="t small">Week 9 TPU simulator: 97.75% INT8 vs 97.80% FP32 on 2,000 images.</text>
+
+  <text x="48" y="422" class="t small">Sources: Week 10 Demo 1; Sipeed LicheeRV Nano wiki; Seeed reCamera FastDepth guide (cviruntime API).</text>
+</svg>

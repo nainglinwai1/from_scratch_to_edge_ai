@@ -1,0 +1,6 @@
+sample_id,phase,elapsed_s,latency_ms,end_to_end_ms,peak_rss_mib,soc_temp_c,evidence_label,notes
+W001,warmup,0,22.0,27.1,61.2,41.0,EXAMPLE-ONLY,"Illustrative template row - replace with measured data; warm-up rows are excluded from statistics"
+W002,warmup,0,21.9,26.8,61.3,41.1,EXAMPLE-ONLY,"Illustrative template row - replace with measured data"
+T001,timed,2,21.8,26.9,62.4,42.1,EXAMPLE-ONLY,"Illustrative template row - replace with measured board data; label must be BOARD-VERIFIED only if measured on the board"
+T002,timed,4,22.1,27.2,62.5,42.3,EXAMPLE-ONLY,"Illustrative template row - replace with measured data"
+T003,timed,6,21.9,27.0,62.6,42.4,EXAMPLE-ONLY,"Illustrative template row - replace with measured data"

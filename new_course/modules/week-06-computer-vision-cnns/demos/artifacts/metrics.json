@@ -1,0 +1,327 @@
+{
+  "module": "week-06-computer-vision-cnns",
+  "model": "CIFAR10CNN",
+  "dataset": "CIFAR-10",
+  "params": 666538,
+  "seed": 42,
+  "device_type": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "library_versions": {
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "numpy": "1.26.4"
+  },
+  "split": {
+    "train": 45000,
+    "val": 5000,
+    "test": 10000
+  },
+  "config": {
+    "batch_size": 64,
+    "epochs": 8,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss",
+    "augmentation": "RandomCrop(32, padding=4) + RandomHorizontalFlip(p=0.5)",
+    "split": {
+      "train": 45000,
+      "val": 5000,
+      "test": 10000
+    }
+  },
+  "history": {
+    "train_loss": [
+      1.6775,
+      1.2663,
+      1.0751,
+      0.9507,
+      0.8626,
+      0.8033,
+      0.7605,
+      0.7193
+    ],
+    "train_accuracy": [
+      0.3729,
+      0.539,
+      0.6189,
+      0.666,
+      0.7002,
+      0.7197,
+      0.7376,
+      0.7508
+    ],
+    "val_loss": [
+      1.3666,
+      1.0717,
+      0.8884,
+      0.866,
+      0.7291,
+      0.6616,
+      0.7025,
+      0.6348
+    ],
+    "val_accuracy": [
+      0.5032,
+      0.6178,
+      0.6942,
+      0.6992,
+      0.7394,
+      0.765,
+      0.7588,
+      0.7776
+    ]
+  },
+  "training_seconds": 21.5,
+  "test_loss": 0.6487,
+  "test_accuracy": 0.7766,
+  "test_correct": 7766,
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "confusion_matrix": [
+    [
+      754,
+      10,
+      102,
+      11,
+      14,
+      1,
+      11,
+      11,
+      69,
+      17
+    ],
+    [
+      10,
+      893,
+      4,
+      3,
+      2,
+      0,
+      8,
+      1,
+      27,
+      52
+    ],
+    [
+      37,
+      2,
+      736,
+      23,
+      94,
+      29,
+      56,
+      12,
+      6,
+      5
+    ],
+    [
+      11,
+      4,
+      120,
+      575,
+      63,
+      105,
+      77,
+      30,
+      11,
+      4
+    ],
+    [
+      8,
+      1,
+      72,
+      27,
+      791,
+      9,
+      46,
+      42,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      103,
+      143,
+      68,
+      612,
+      18,
+      48,
+      0,
+      3
+    ],
+    [
+      7,
+      0,
+      54,
+      30,
+      50,
+      7,
+      845,
+      3,
+      3,
+      1
+    ],
+    [
+      12,
+      3,
+      60,
+      25,
+      55,
+      25,
+      4,
+      810,
+      1,
+      5
+    ],
+    [
+      38,
+      11,
+      20,
+      11,
+      7,
+      2,
+      6,
+      3,
+      897,
+      5
+    ],
+    [
+      24,
+      55,
+      8,
+      6,
+      3,
+      0,
+      4,
+      9,
+      38,
+      853
+    ]
+  ],
+  "per_class": {
+    "airplane": {
+      "precision": 0.8341,
+      "recall": 0.754,
+      "f1": 0.792,
+      "support": 1000
+    },
+    "automobile": {
+      "precision": 0.9103,
+      "recall": 0.893,
+      "f1": 0.9016,
+      "support": 1000
+    },
+    "bird": {
+      "precision": 0.5754,
+      "recall": 0.736,
+      "f1": 0.6459,
+      "support": 1000
+    },
+    "cat": {
+      "precision": 0.6733,
+      "recall": 0.575,
+      "f1": 0.6203,
+      "support": 1000
+    },
+    "deer": {
+      "precision": 0.6896,
+      "recall": 0.791,
+      "f1": 0.7368,
+      "support": 1000
+    },
+    "dog": {
+      "precision": 0.7747,
+      "recall": 0.612,
+      "f1": 0.6838,
+      "support": 1000
+    },
+    "frog": {
+      "precision": 0.786,
+      "recall": 0.845,
+      "f1": 0.8145,
+      "support": 1000
+    },
+    "horse": {
+      "precision": 0.8359,
+      "recall": 0.81,
+      "f1": 0.8228,
+      "support": 1000
+    },
+    "ship": {
+      "precision": 0.851,
+      "recall": 0.897,
+      "f1": 0.8734,
+      "support": 1000
+    },
+    "truck": {
+      "precision": 0.9007,
+      "recall": 0.853,
+      "f1": 0.8762,
+      "support": 1000
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "dog",
+      "predicted": "cat",
+      "count": 143
+    },
+    {
+      "true": "cat",
+      "predicted": "bird",
+      "count": 120
+    },
+    {
+      "true": "cat",
+      "predicted": "dog",
+      "count": 105
+    },
+    {
+      "true": "dog",
+      "predicted": "bird",
+      "count": 103
+    },
+    {
+      "true": "airplane",
+      "predicted": "bird",
+      "count": 102
+    }
+  ],
+  "worst_recall_class": "cat",
+  "best_recall_class": "ship",
+  "sample_image": {
+    "file": "sample_image.jpg",
+    "top1": "airplane",
+    "top1_probability": 0.8985,
+    "top3": [
+      [
+        "airplane",
+        0.8985
+      ],
+      [
+        "ship",
+        0.0564
+      ],
+      [
+        "bird",
+        0.0211
+      ]
+    ]
+  },
+  "checkpoint": {
+    "file": "cifar10_cnn.pth",
+    "bytes": 2673097,
+    "mib": 2.55
+  }
+}

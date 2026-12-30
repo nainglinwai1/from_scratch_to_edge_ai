@@ -1,0 +1,7 @@
+int8 keys ['/classifier/classifier.1/Relu_output_0_Relu', 'input', 'input/features/features.1/Relu_output_0_Relu_si8', 'logits_Gemm', 'logits_Gemm_f32'] last shape (10,)
+int8 1955 / 2000 97.75% time 7.07
+bf16 keys ['/classifier/classifier.1/Relu_output_0_Relu', '/flatten/Flatten_output_0_Flatten', 'input', 'logits_Gemm', 'logits_Gemm_f32'] last shape (10,)
+bf16 1955 / 2000 97.75% time 8.68
+raw reconstruction range 0.0 255.0
+raw first 200 INT8 189 / 200
+wrote logs/eval_sim_results.json

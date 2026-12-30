@@ -1,0 +1,14 @@
+Cmdbuf1: layer_id, tensor_name, inGroup, ignore, gaddr, g_shape, lg_idx_slice, laddr, qtype, qscale. 
+0 load_0 true false x 1,1,28,28 0,1,0,28 4096 int8 0.022216
+1 load_/features/features.1/Relu_output_0_Relu_filter_reordered true true x x x x x x
+2 load_/features/features.1/Relu_output_0_Relu_bias_packed true true x x x x x x
+3 /features/features.1/Relu_output_0_Relu true false x 1,16,28,28 0,1,0,28 0 int8 0.036059
+4 /features/features.2/MaxPool_output_0_MaxPool true false x 1,16,14,14 0,1,0,14 4880 int8 0.036059
+5 load_/features/features.4/Relu_output_0_Relu_filter_reordered true true x x x x x x
+6 load_/features/features.4/Relu_output_0_Relu_bias_packed true true x x x x x x
+7 /features/features.4/Relu_output_0_Relu true false x 1,32,14,14 0,1,0,14 0 int8 0.067357
+8 /features/features.5/MaxPool_output_0_MaxPool true false x 1,32,7,7 0,1,0,7 8768 int8 0.067357
+9 /features/features.5/MaxPool_output_0_MaxPool true true x x x x x x
+11 /classifier/classifier.1/Relu_output_0_Relu false false 1568 1,64,1,1 x x int8 0.172265
+12 logits_Gemm false false 0 1,10,1,1 x x int8 0.151569
+13 logits_Gemm_f32 false false 4398046511104 1,10,1,1 x x fp32 1.000000

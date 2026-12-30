@@ -1,0 +1,59 @@
+{
+  "dataset": "week2_sensor_dataset.csv",
+  "seed": 42,
+  "raw_rows": 200,
+  "raw_columns": 6,
+  "missing_cells": 56,
+  "missing_by_column": {
+    "Timestamp": 0,
+    "Temperature": 22,
+    "Pressure": 11,
+    "Voltage": 23,
+    "Current": 0,
+    "Power": 0
+  },
+  "rows_with_missing": 53,
+  "duplicate_rows": 0,
+  "clean_rows": 147,
+  "time_start": "2026-11-01 08:00:00",
+  "time_end": "2026-11-03 09:45:00",
+  "temperature": {
+    "mean_c": 27.21,
+    "median_c": 27.43,
+    "min_c": 20.07,
+    "max_c": 34.78,
+    "std_sample_c": 4.17,
+    "count_ge_30c": 41
+  },
+  "power": {
+    "mean_w": 20.02,
+    "median_w": 19.55,
+    "max_w": 36.73,
+    "calculated_vs_recorded_max_abs_diff_w": 0.005
+  },
+  "resistance_ohm": {
+    "mean": 8.9,
+    "median": 7.16
+  },
+  "correlation_current_power": 0.998,
+  "by_day": {
+    "2026-11-01": {
+      "rows": 48,
+      "temperature_mean_c": 27.15,
+      "power_mean_w": 20.64,
+      "power_max_w": 35.34
+    },
+    "2026-11-02": {
+      "rows": 72,
+      "temperature_mean_c": 27.56,
+      "power_mean_w": 19.3,
+      "power_max_w": 36.73
+    },
+    "2026-11-03": {
+      "rows": 27,
+      "temperature_mean_c": 26.4,
+      "power_mean_w": 20.84,
+      "power_max_w": 34.66
+    }
+  }
+}

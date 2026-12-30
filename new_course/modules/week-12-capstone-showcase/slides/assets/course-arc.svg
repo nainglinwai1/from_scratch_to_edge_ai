@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">The twelve-week course arc from Python to the capstone</title>
+  <desc id="desc">Weeks 1 to 6 build foundations: Python, data analysis, classical machine learning, neural networks, PyTorch, and CNNs. Weeks 7 to 12 apply them to the edge: edge AI, optimization, TPU-MLIR compilation, board inference, the YOLO workflow, and the capstone.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .week { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; }
+      .name { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .desc { font-size: 12px; fill: #475569; }
+      .band { font-size: 13px; font-weight: 700; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#f8fafc"/>
+  <text x="56" y="48" class="t h">From a first line of Python to a running edge application</text>
+  <text x="56" y="78" class="t sub">Each week added one layer of the stack. The capstone is the week where every layer is used at once.</text>
+
+  <text x="56" y="112" class="t band">WEEKS 1–6 · FOUNDATIONS</text>
+
+  <!-- Row 1 -->
+  <rect x="50" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="66" y="146" class="t week" fill="#1d4ed8">WEEK 1</text>
+  <text x="66" y="170" class="t name">Python</text>
+  <text x="66" y="192" class="t desc">syntax, loops, functions</text>
+
+  <line x1="231" y1="169" x2="248" y2="169" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="266" y="146" class="t week" fill="#1d4ed8">WEEK 2</text>
+  <text x="266" y="170" class="t name">Data analysis</text>
+  <text x="266" y="192" class="t desc">NumPy, Pandas, Matplotlib</text>
+
+  <line x1="431" y1="169" x2="448" y2="169" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="450" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="466" y="146" class="t week" fill="#1d4ed8">WEEK 3</text>
+  <text x="466" y="170" class="t name">Classical ML</text>
+  <text x="466" y="192" class="t desc">features, metrics, models</text>
+
+  <line x1="631" y1="169" x2="648" y2="169" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="650" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="666" y="146" class="t week" fill="#1d4ed8">WEEK 4</text>
+  <text x="666" y="170" class="t name">Neural nets</text>
+  <text x="666" y="192" class="t desc">forward, backprop</text>
+
+  <line x1="831" y1="169" x2="848" y2="169" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="850" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="866" y="146" class="t week" fill="#1d4ed8">WEEK 5</text>
+  <text x="866" y="170" class="t name">PyTorch</text>
+  <text x="866" y="192" class="t desc">tensors, training loop</text>
+
+  <line x1="1031" y1="169" x2="1048" y2="169" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="1050" y="122" width="180" height="94" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="1066" y="146" class="t week" fill="#1d4ed8">WEEK 6</text>
+  <text x="1066" y="170" class="t name">CNNs</text>
+  <text x="1066" y="192" class="t desc">convolution, vision</text>
+
+  <!-- Connector -->
+  <path d="M 1140 216 L 1140 244 L 140 244 L 140 270" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <text x="56" y="290" class="t band">WEEKS 7–12 · EDGE AI</text>
+
+  <!-- Row 2 -->
+  <rect x="50" y="300" width="180" height="94" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="66" y="324" class="t week" fill="#0f766e">WEEK 7</text>
+  <text x="66" y="348" class="t name">Edge AI</text>
+  <text x="66" y="370" class="t desc">latency, power, NPU</text>
+
+  <line x1="231" y1="347" x2="248" y2="347" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="300" width="180" height="94" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="266" y="324" class="t week" fill="#0f766e">WEEK 8</text>
+  <text x="266" y="348" class="t name">Optimization</text>
+  <text x="266" y="370" class="t desc">quantization, ONNX</text>
+
+  <line x1="431" y1="347" x2="448" y2="347" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="450" y="300" width="180" height="94" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="466" y="324" class="t week" fill="#0f766e">WEEK 9</text>
+  <text x="466" y="348" class="t name">TPU-MLIR</text>
+  <text x="466" y="370" class="t desc">.cvimodel for cv181x</text>
+
+  <line x1="631" y1="347" x2="648" y2="347" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="650" y="300" width="180" height="94" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="666" y="324" class="t week" fill="#0f766e">WEEK 10</text>
+  <text x="666" y="348" class="t name">Board inference</text>
+  <text x="666" y="370" class="t desc">cviruntime, camera</text>
+
+  <line x1="831" y1="347" x2="848" y2="347" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="850" y="300" width="180" height="94" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="866" y="324" class="t week" fill="#0f766e">WEEK 11</text>
+  <text x="866" y="348" class="t name">YOLO workflow</text>
+  <text x="866" y="370" class="t desc">Label Studio, export</text>
+
+  <line x1="1031" y1="347" x2="1048" y2="347" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="1050" y="300" width="180" height="94" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="1066" y="324" class="t week" fill="#b45309">WEEK 12</text>
+  <text x="1066" y="348" class="t name">Capstone</text>
+  <text x="1066" y="370" class="t desc">integrate and present</text>
+</svg>

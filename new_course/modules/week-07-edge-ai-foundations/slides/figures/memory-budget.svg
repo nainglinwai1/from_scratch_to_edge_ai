@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="510" viewBox="0 0 1280 510" role="img" aria-labelledby="title desc">
+  <title id="title">SG2002 256 MiB memory budget and model fit check</title>
+  <desc id="desc">The 256 MiB board memory reserves 64 MiB for OS, 24 MiB for runtime, 16 MiB for camera and I/O, and 32 MiB headroom, leaving 120 MiB for weights and activations. TinyCNN INT8 runtime is 0.125 MiB, CIFAR10CNN INT8 is 0.698 MiB, Detector-D INT8 is 34.860 MiB, and Detector-D FP32 is 139.441 MiB, which is over the 120 MiB budget by 19.441 MiB.</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .panel { font-size: 17px; font-weight: 700; }
+      .lab { font-size: 14px; fill: #334155; }
+      .val { font-size: 14px; font-weight: 700; }
+      .bar-lab { font-size: 13.5px; font-weight: 700; }
+      .note { font-size: 14px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="510" fill="#f8fafc"/>
+  <text x="56" y="44" class="t h">The 120 MiB working budget: what fits?</text>
+  <text x="56" y="74" class="t sub">256 MiB shared with Linux. Runtime estimate = weights + 2 x largest activation map (a planning estimate, not a measurement).</text>
+
+  <!-- Left panel: reserves -->
+  <rect x="56" y="100" width="500" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="78" y="132" class="t panel">Reserves and working budget (MiB)</text>
+  <text x="534" y="132" class="t lab" text-anchor="end">total 256</text>
+
+  <!-- scale: 460 px / 256 MiB = 1.797 px per MiB -->
+  <text x="78" y="174" class="t lab">OS + services</text>
+  <rect x="230" y="158" width="115" height="22" rx="4" fill="#334155"/>
+  <text x="355" y="174" class="t val">64</text>
+  <text x="78" y="210" class="t lab">Runtime + driver</text>
+  <rect x="230" y="194" width="43" height="22" rx="4" fill="#64748b"/>
+  <text x="283" y="210" class="t val">24</text>
+  <text x="78" y="246" class="t lab">Camera + I/O</text>
+  <rect x="230" y="230" width="29" height="22" rx="4" fill="#94a3b8"/>
+  <text x="269" y="246" class="t val">16</text>
+  <text x="78" y="282" class="t lab">Safety headroom</text>
+  <rect x="230" y="266" width="58" height="22" rx="4" fill="#cbd5e1"/>
+  <text x="298" y="282" class="t val">32</text>
+  <text x="78" y="318" class="t lab" font-weight="700">Working budget</text>
+  <rect x="230" y="302" width="216" height="26" rx="4" fill="#2563eb"/>
+  <text x="338" y="320" style="font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; fill: #ffffff;" text-anchor="middle">weights + activations</text>
+  <text x="456" y="320" class="t val">120</text>
+
+  <text x="78" y="372" class="t note">256 - 64 - 24 - 16 - 32 = 120 MiB.</text>
+  <text x="78" y="396" class="t note">Replace reserves with board measurements (free -m).</text>
+
+  <!-- Right panel: fit check -->
+  <rect x="584" y="100" width="640" height="330" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="606" y="132" class="t panel">Fit check: runtime memory vs 120 MiB</text>
+  <text x="1204" y="132" class="t lab" text-anchor="end">MiB</text>
+
+  <!-- scale: 0-150 MiB mapped x=660..1180 => 3.467 px/MiB; 120 -> x=1076 -->
+  <line x1="660" y1="150" x2="660" y2="390" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="660" y1="390" x2="1180" y2="390" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="1076" y1="146" x2="1076" y2="396" stroke="#2563eb" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="1070" y="414" class="t bar-lab" fill="#1d4ed8" text-anchor="middle">120 MiB budget</text>
+
+  <!-- Row 1 TinyCNN INT8 -->
+  <text x="660" y="172" class="t bar-lab">TinyCNN INT8 - 0.125 MiB</text>
+  <rect x="660" y="178" width="3" height="16" rx="1.5" fill="#0d9488"/>
+  <text x="676" y="191" class="t lab">fits with almost all 120 MiB free</text>
+
+  <!-- Row 2 CIFAR10CNN INT8 -->
+  <text x="660" y="230" class="t bar-lab">CIFAR10CNN INT8 - 0.698 MiB</text>
+  <rect x="660" y="236" width="4" height="16" rx="2" fill="#0d9488"/>
+
+  <!-- Row 3 Detector INT8 -->
+  <text x="660" y="286" class="t bar-lab">Detector-D INT8 - 34.860 MiB</text>
+  <rect x="660" y="292" width="121" height="18" rx="4" fill="#0d9488"/>
+  <text x="788" y="306" class="t val" fill="#0f766e">28.610 weights + 6.250 act</text>
+
+  <!-- Row 4 Detector FP32 -->
+  <text x="660" y="342" class="t bar-lab">Detector-D FP32 - 139.441 MiB</text>
+  <rect x="660" y="348" width="483" height="18" rx="4" fill="#d97706"/>
+  <text x="1130" y="362" style="font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #ffffff;" text-anchor="end">over by 19.441 MiB</text>
+
+  <text x="606" y="462" class="t note">Detector-D FP32: 114.441 + 25.000 = 139.441 MiB. INT8: 28.610 + 6.250 = 34.860 MiB.</text>
+
+  <text x="56" y="490" class="t note">Even without the 32 MiB headroom, Detector-D FP32 leaves only 256 - 104 - 139.441 = 12.559 MiB on the whole board.</text>
+</svg>

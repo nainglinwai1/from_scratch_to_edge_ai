@@ -1,0 +1,77 @@
+2026/12/30 10:20:48 - INFO : TPU-MLIR v1.28.1-20260429
+2026/12/30 10:20:48 - INFO :
+	 _____________________________________________________
+	| preprocess:                                           |
+	|   (x - mean) * scale                                  |
+	'-------------------------------------------------------'
+  config Preprocess args :
+	resize_dims           : same to net input dims
+	keep_aspect_ratio     : False
+	keep_ratio_mode       : letterbox
+	pad_value             : 0
+	pad_type              : center
+	--------------------------
+	mean                  : [33.3285]
+	scale                 : [78.5655]
+	--------------------------
+	pixel_format          : gray
+	channel_format        : nchw
+	yuv_type              :
+2026/12/30 10:20:49 - INFO : Input_shape assigned
+2026/12/30 10:20:49 - INFO : ConstantFolding finished
+2026/12/30 10:20:49 - INFO : skip_fuse_bn:False
+2026/12/30 10:20:49 - INFO : Onnxsim opt finished
+2026/12/30 10:20:49 - INFO : ConstantFolding finished
+2026/12/30 10:20:49 - INFO : Save mlir file: tinycnn_bad_origin.mlir
+[Running]: tpuc-opt tinycnn_bad_origin.mlir --struct-optimize --shape-infer --canonicalize --extra-optimize -o tinycnn_bad.mlir
+[Success]: tpuc-opt tinycnn_bad_origin.mlir --struct-optimize --shape-infer --canonicalize --extra-optimize -o tinycnn_bad.mlir
+2026/12/30 10:20:49 - INFO : Mlir file generated:tinycnn_bad.mlir
+2026/12/30 10:20:49 - INFO :
+  load_config Preprocess args :
+	resize_dims           : [28, 28]
+	keep_aspect_ratio     : False
+	keep_ratio_mode       : letterbox
+	pad_value             : 0
+	pad_type              : center
+	input_dims            : [28, 28]
+	--------------------------
+	mean                  : [33.3285]
+	scale                 : [78.5655]
+	--------------------------
+	pixel_format          : gray
+	channel_format        : nchw
+	yuv_type              :
+[CMD]: model_runner.py --input tinycnn_in_f32.npz --model tinycnn_fp32.onnx --output tinycnn_ref_outputs.npz
+2026/12/30 10:20:49 - INFO : Saving tinycnn_ref_outputs.npz
+[CMD]: model_runner.py --input tinycnn_in_f32.npz --model tinycnn_bad.mlir --output tinycnn_bad_top.npz
+2026/12/30 10:20:50 - INFO : Saving tinycnn_bad_top.npz
+[/features/features.1/Relu_output_0_Relu]        EQUAL [PASSED]
+    (1, 16, 28, 28) float32
+[/features/features.2/MaxPool_output_0_MaxPool]        EQUAL [PASSED]
+    (1, 16, 14, 14) float32
+[/features/features.4/Relu_output_0_Relu]        CLOSE [PASSED]
+    (1, 32, 14, 14) float32
+    close order            = 4
+[/features/features.5/MaxPool_output_0_MaxPool]        CLOSE [PASSED]
+    (1, 32, 7, 7) float32
+    close order            = 4
+[/flatten/Flatten_output_0_Flatten]        CLOSE [PASSED]
+    (1, 1568) float32
+    close order            = 4
+[/classifier/classifier.1/Relu_output_0_Relu]        CLOSE [PASSED]
+    (1, 64) float32
+    close order            = 5
+[logits_Gemm                     ]        CLOSE [PASSED]
+    (1, 10) float32
+    close order            = 5
+7 compared
+7 passed
+  2 equal, 5 close, 0 similar
+0 failed
+  0 not equal, 0 not similar
+min_similiarity = (1.0, 1.0, inf)
+Target    tinycnn_bad_top.npz
+Reference tinycnn_ref_outputs.npz
+npz compare PASSED.
+[Running]: npz_tool.py compare tinycnn_bad_top.npz tinycnn_ref_outputs.npz --tolerance 0.99,0.99 --except - -vv
+[Success]: npz_tool.py compare tinycnn_bad_top.npz tinycnn_ref_outputs.npz --tolerance 0.99,0.99 --except - -vv

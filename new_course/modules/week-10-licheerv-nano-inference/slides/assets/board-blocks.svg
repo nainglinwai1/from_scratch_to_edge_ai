@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">LicheeRV Nano board block diagram</title>
+  <desc id="desc">SG2002 system on chip with a pin-selectable 1 GHz RISC-V C906 or Arm Cortex-A53 big core, a 700 MHz C906 coprocessor, an 8051 low-power core, a 1 TOPS INT8 NPU with BF16 support, and 256 MiB DDR3 memory. Around it: 4-lane MIPI CSI 22-pin camera input, 2-lane MIPI DSI 31-pin display output, USB 2.0 OTG Type-C, optional 100M Ethernet on E versions, optional WiFi 6 and BLE on W versions, 2 by 14-pin headers, and TF card or SD NAND storage.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .blk { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 15px; fill: #334155; }
+      .small { font-size: 13px; fill: #475569; }
+      .white { fill: #ffffff; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="560" fill="#f8fafc"/>
+  <text x="48" y="46" class="t h">LicheeRV Nano (SG2002) — what is on the board</text>
+  <text x="48" y="74" class="t sub">Specifications as listed on the Sipeed wiki; pay attention to the board variant and PCB revision.</text>
+
+  <!-- SoC container -->
+  <rect x="300" y="110" width="680" height="300" rx="18" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="322" y="142" class="t blk" fill="#1d4ed8">SG2002 SoC</text>
+
+  <!-- Cores -->
+  <rect x="322" y="162" width="300" height="92" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="340" y="188" class="t blk">Big core — 1 GHz</text>
+  <text x="340" y="212" class="t body">RISC-V C906 or Arm Cortex-A53</text>
+  <text x="340" y="234" class="t small">pin-selectable at build/boot</text>
+
+  <rect x="640" y="162" width="310" height="92" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="658" y="188" class="t blk">Coprocessor — 700 MHz</text>
+  <text x="658" y="212" class="t body">RISC-V C906</text>
+  <text x="658" y="234" class="t small">plus low-power 8051 (25–300 MHz)</text>
+
+  <!-- NPU -->
+  <rect x="322" y="272" width="300" height="116" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="340" y="300" class="t blk" fill="#0f766e">NPU — 1 TOPS INT8</text>
+  <text x="340" y="326" class="t body">supports BF16</text>
+  <text x="340" y="350" class="t body">target: cv181x / CV18xx</text>
+  <text x="340" y="372" class="t small">beta PCB 70405: 0.5 TOPS only</text>
+
+  <!-- Memory -->
+  <rect x="640" y="272" width="310" height="116" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+  <text x="658" y="300" class="t blk" fill="#b45309">256 MiB DDR3 (SiP)</text>
+  <text x="658" y="326" class="t body">2 Gbit integrated, vendor label "256 MB"</text>
+  <text x="658" y="350" class="t body">shared by Linux + weights + activations</text>
+  <text x="658" y="372" class="t small">TinyCNN INT8 cvimodel: 111,984 bytes</text>
+
+  <!-- Peripherals left -->
+  <rect x="48" y="120" width="200" height="74" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="66" y="148" class="t blk">MIPI CSI</text>
+  <text x="66" y="172" class="t body">4-lane, 22-pin input</text>
+  <line x1="248" y1="157" x2="298" y2="157" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="48" y="214" width="200" height="74" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="66" y="242" class="t blk">MIPI DSI</text>
+  <text x="66" y="266" class="t body">2-lane, 31-pin output</text>
+  <line x1="298" y1="251" x2="250" y2="251" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="48" y="308" width="200" height="74" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="66" y="336" class="t blk">USB 2.0 OTG</text>
+  <text x="66" y="360" class="t body">Type-C (power + gadget)</text>
+  <line x1="248" y1="345" x2="298" y2="345" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Peripherals right -->
+  <rect x="1032" y="120" width="200" height="74" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="1050" y="148" class="t blk">100M Ethernet</text>
+  <text x="1050" y="172" class="t body">E and WE variants</text>
+  <line x1="982" y1="157" x2="1030" y2="157" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="1032" y="214" width="200" height="74" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="1050" y="242" class="t blk">WiFi 6 + BLE</text>
+  <text x="1050" y="266" class="t body">W and WE variants</text>
+  <line x1="982" y1="251" x2="1030" y2="251" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <rect x="1032" y="308" width="200" height="74" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="1050" y="336" class="t blk">Storage</text>
+  <text x="1050" y="360" class="t body">TF card or SD NAND</text>
+  <line x1="982" y1="345" x2="1030" y2="345" stroke="#334155" stroke-width="3" marker-end="url(#arr)"/>
+
+  <!-- Bottom row -->
+  <rect x="48" y="438" width="360" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="66" y="466" class="t blk">2 × 14-pin 2.54 mm headers</text>
+  <text x="66" y="490" class="t body">UART, SPI, I2C, ADC, GPIO</text>
+
+  <rect x="434" y="438" width="400" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="452" y="466" class="t blk">Camera accessory</text>
+  <text x="452" y="490" class="t body">Sipeed lists camera model 3754; confirm your SKU</text>
+
+  <rect x="860" y="438" width="372" height="70" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="878" y="466" class="t blk">OS + boot demo</text>
+  <text x="878" y="490" class="t body">Buildroot Linux / Debian; rc.local demo on stock image</text>
+
+  <text x="48" y="542" class="t small">Sources: Sipeed LicheeRV Nano wiki (Introduction, Unboxing, Peripheral pages), accessed 2026-12-30.</text>
+</svg>

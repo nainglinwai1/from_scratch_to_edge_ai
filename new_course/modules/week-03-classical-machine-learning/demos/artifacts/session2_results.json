@@ -1,0 +1,312 @@
+{
+  "seed": 42,
+  "splits": {
+    "train_rows": 280,
+    "train_part_rows": 196,
+    "validation_rows": 84,
+    "test_rows": 70,
+    "train_part_pass": 110,
+    "validation_pass": 47,
+    "test_pass": 39
+  },
+  "preprocessing": {
+    "imputation_medians_train_part": {
+      "Study_Hours": 5.9,
+      "Attendance_Percentage": 75.05000000000001,
+      "Previous_Exam_Scores": 68.15,
+      "Assignment_Completion": 53.85
+    },
+    "imputation_medians_full_train": {
+      "Study_Hours": 5.6,
+      "Attendance_Percentage": 75.2,
+      "Previous_Exam_Scores": 67.5,
+      "Assignment_Completion": 51.75
+    },
+    "feature_columns": [
+      "Study_Hours",
+      "Attendance_Percentage",
+      "Previous_Exam_Scores",
+      "Assignment_Completion",
+      "Sleep_Pattern_Short",
+      "Sleep_Pattern_Typical"
+    ]
+  },
+  "validation_comparison": [
+    {
+      "model": "Logistic regression",
+      "train_accuracy": 0.8418367346938775,
+      "val_accuracy": 0.8809523809523809,
+      "val_precision": 0.8775510204081632,
+      "val_recall": 0.9148936170212766,
+      "val_f1": 0.8958333333333334
+    },
+    {
+      "model": "KNN (k=5)",
+      "train_accuracy": 0.8571428571428571,
+      "val_accuracy": 0.7261904761904762,
+      "val_precision": 0.7857142857142857,
+      "val_recall": 0.7021276595744681,
+      "val_f1": 0.7415730337078652
+    },
+    {
+      "model": "KNN (k=7)",
+      "train_accuracy": 0.8571428571428571,
+      "val_accuracy": 0.7142857142857143,
+      "val_precision": 0.7804878048780488,
+      "val_recall": 0.6808510638297872,
+      "val_f1": 0.7272727272727273
+    },
+    {
+      "model": "Decision tree (max_depth=3)",
+      "train_accuracy": 0.8520408163265306,
+      "val_accuracy": 0.7380952380952381,
+      "val_precision": 0.7906976744186046,
+      "val_recall": 0.723404255319149,
+      "val_f1": 0.7555555555555555
+    },
+    {
+      "model": "Decision tree (unlimited)",
+      "train_accuracy": 1.0,
+      "val_accuracy": 0.7023809523809523,
+      "val_precision": 0.775,
+      "val_recall": 0.6595744680851063,
+      "val_f1": 0.7126436781609196
+    }
+  ],
+  "validation_tree_depth3_importances": {
+    "Study_Hours": 0.3937112777938508,
+    "Attendance_Percentage": 0.20411031126540785,
+    "Previous_Exam_Scores": 0.1608823346761774,
+    "Assignment_Completion": 0.22621335738867226,
+    "Sleep_Pattern_Short": 0.015082718875891613,
+    "Sleep_Pattern_Typical": 0.0
+  },
+  "selected_model": "Logistic regression",
+  "classification_depth_curve": [
+    {
+      "max_depth": 1,
+      "Train accuracy": 0.7346938775510204,
+      "Validation accuracy": 0.7142857142857143,
+      "Train \u2212 val (pp)": 2.0408163265306145
+    },
+    {
+      "max_depth": 2,
+      "Train accuracy": 0.7551020408163265,
+      "Validation accuracy": 0.6785714285714286,
+      "Train \u2212 val (pp)": 7.653061224489788
+    },
+    {
+      "max_depth": 3,
+      "Train accuracy": 0.8520408163265306,
+      "Validation accuracy": 0.7380952380952381,
+      "Train \u2212 val (pp)": 11.394557823129247
+    },
+    {
+      "max_depth": 4,
+      "Train accuracy": 0.8928571428571429,
+      "Validation accuracy": 0.7142857142857143,
+      "Train \u2212 val (pp)": 17.85714285714286
+    },
+    {
+      "max_depth": 5,
+      "Train accuracy": 0.9285714285714286,
+      "Validation accuracy": 0.7380952380952381,
+      "Train \u2212 val (pp)": 19.047619047619047
+    },
+    {
+      "max_depth": 6,
+      "Train accuracy": 0.9744897959183674,
+      "Validation accuracy": 0.7142857142857143,
+      "Train \u2212 val (pp)": 26.02040816326531
+    },
+    {
+      "max_depth": 8,
+      "Train accuracy": 1.0,
+      "Validation accuracy": 0.7023809523809523,
+      "Train \u2212 val (pp)": 29.761904761904766
+    },
+    {
+      "max_depth": 10,
+      "Train accuracy": 1.0,
+      "Validation accuracy": 0.7023809523809523,
+      "Train \u2212 val (pp)": 29.761904761904766
+    },
+    {
+      "max_depth": "None",
+      "Train accuracy": 1.0,
+      "Validation accuracy": 0.7023809523809523,
+      "Train \u2212 val (pp)": 29.761904761904766
+    }
+  ],
+  "regression_validation": [
+    {
+      "Model": "Linear regression",
+      "Train R\u00b2": 0.8534718028446735,
+      "Validation MAE": 3.6450624347009883,
+      "Validation R\u00b2": 0.765053513934504
+    },
+    {
+      "Model": "Decision tree regressor (max_depth=2)",
+      "Train R\u00b2": 0.4924568512568669,
+      "Validation MAE": 6.237091213874434,
+      "Validation R\u00b2": 0.3605481158377246
+    },
+    {
+      "Model": "Decision tree regressor (max_depth=3)",
+      "Train R\u00b2": 0.6476265716614926,
+      "Validation MAE": 5.267078494232942,
+      "Validation R\u00b2": 0.5251607067941486
+    },
+    {
+      "Model": "Decision tree regressor (unlimited)",
+      "Train R\u00b2": 1.0,
+      "Validation MAE": 5.760714285714285,
+      "Validation R\u00b2": 0.48645530588408536
+    }
+  ],
+  "cross_validation": {
+    "n_splits": 5,
+    "fold_accuracies": [
+      0.8035714285714286,
+      0.875,
+      0.8392857142857143,
+      0.8214285714285714,
+      0.8214285714285714
+    ],
+    "mean_accuracy": 0.8321428571428571,
+    "std_accuracy": 0.02422260708259024
+  },
+  "final_classifier": {
+    "model": "Logistic regression (max_iter=1000)",
+    "train_accuracy": 0.8357142857142857,
+    "test_metrics": {
+      "n": 70,
+      "accuracy": 0.9,
+      "precision": 0.9444444444444444,
+      "recall": 0.8717948717948718,
+      "specificity": 0.9354838709677419,
+      "f1": 0.9066666666666666,
+      "confusion_matrix": [
+        [
+          29,
+          2
+        ],
+        [
+          5,
+          34
+        ]
+      ],
+      "tn": 29,
+      "fp": 2,
+      "fn": 5,
+      "tp": 34
+    },
+    "coefficients_standardized": {
+      "Study_Hours": 2.1350434473985103,
+      "Attendance_Percentage": 1.4025906993930972,
+      "Previous_Exam_Scores": 1.70981501013034,
+      "Assignment_Completion": 0.9300930292716071,
+      "Sleep_Pattern_Short": 0.020841837082525214,
+      "Sleep_Pattern_Typical": 0.06879357648725516
+    },
+    "odds_ratios": {
+      "Study_Hours": 8.457413951513557,
+      "Attendance_Percentage": 4.065719391387435,
+      "Previous_Exam_Scores": 5.527938770359062,
+      "Assignment_Completion": 2.5347449721282556,
+      "Sleep_Pattern_Short": 1.021060544950973,
+      "Sleep_Pattern_Typical": 1.0712150623481067
+    },
+    "intercept": 0.49074568953162134,
+    "flipped_positive_not_pass": {
+      "accuracy": 0.9,
+      "precision": 0.8529411764705882,
+      "recall": 0.9354838709677419,
+      "f1": 0.8923076923076924,
+      "specificity": 0.8717948717948718
+    },
+    "subgroup_check_sleep_pattern": [
+      {
+        "Sleep_Pattern": "Long",
+        "n": 13,
+        "actual_pass": 7,
+        "predicted_pass": 6,
+        "accuracy": 0.9230769230769231,
+        "precision": 1.0,
+        "recall": 0.8571428571428571
+      },
+      {
+        "Sleep_Pattern": "Short",
+        "n": 19,
+        "actual_pass": 12,
+        "predicted_pass": 11,
+        "accuracy": 0.8421052631578947,
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334
+      },
+      {
+        "Sleep_Pattern": "Typical",
+        "n": 38,
+        "actual_pass": 20,
+        "predicted_pass": 19,
+        "accuracy": 0.9210526315789473,
+        "precision": 0.9473684210526315,
+        "recall": 0.9
+      }
+    ],
+    "calibration_bins": [
+      {
+        "prob_bin": "0.0-0.2",
+        "n": 24,
+        "mean_predicted": 0.03828431057041146,
+        "actual_pass_rate": 0.0
+      },
+      {
+        "prob_bin": "0.2-0.4",
+        "n": 6,
+        "mean_predicted": 0.34224645940708326,
+        "actual_pass_rate": 0.3333333333333333
+      },
+      {
+        "prob_bin": "0.4-0.6",
+        "n": 7,
+        "mean_predicted": 0.5104479977831257,
+        "actual_pass_rate": 0.8571428571428571
+      },
+      {
+        "prob_bin": "0.6-0.8",
+        "n": 7,
+        "mean_predicted": 0.7407267182401874,
+        "actual_pass_rate": 0.8571428571428571
+      },
+      {
+        "prob_bin": "0.8-1.0",
+        "n": 26,
+        "mean_predicted": 0.9420457110924415,
+        "actual_pass_rate": 0.9615384615384616
+      }
+    ]
+  },
+  "final_regression": {
+    "model": "Linear regression",
+    "train_r2": 0.8325191917640559,
+    "test_metrics": {
+      "n": 70,
+      "mae": 3.5040518617963254,
+      "mse": 18.60523282066453,
+      "rmse": 4.313378353525752,
+      "r2": 0.8736125120345494,
+      "sse": 1302.3662974465171,
+      "sst": 10304.550857142856
+    },
+    "coefficients": {
+      "Study_Hours": 2.6434501352850166,
+      "Attendance_Percentage": 0.2851408755244864,
+      "Previous_Exam_Scores": 0.3214655565126953,
+      "Assignment_Completion": 0.0833430284859766,
+      "Sleep_Pattern_Short": -1.7124826437184808,
+      "Sleep_Pattern_Typical": -0.3179833130819884
+    },
+    "intercept": 10.012703067975544
+  }
+}

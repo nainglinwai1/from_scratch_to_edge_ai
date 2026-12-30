@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Edge AI deployment pipeline from PyTorch to LicheeRV Nano</title>
+  <desc id="desc">PyTorch model exported to ONNX, compiled by TPU-MLIR with calibration into an INT8 cvimodel, then executed by cviruntime on the SG2002 NPU of the LicheeRV Nano. Week 8 covers the first two stages, Week 9 the compiler, Week 10 on-device execution.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .stage { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 15px; fill: #334155; }
+      .file { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 16px; font-weight: 700; fill: #1d4ed8; }
+      .week { font-size: 15px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#f8fafc"/>
+  <text x="56" y="52" class="t h">From PyTorch to the LicheeRV Nano NPU</text>
+  <text x="56" y="82" class="t sub">Each stage changes the model's representation until it can run as INT8 instructions on the SG2002 NPU.</text>
+
+  <!-- Stage 1 -->
+  <rect x="56" y="128" width="220" height="170" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="78" y="164" class="t stage">1 · Train in PyTorch</text>
+  <text x="78" y="196" class="t body">Architecture + weights</text>
+  <text x="78" y="220" class="t body">FP32 parameters</text>
+  <text x="78" y="244" class="t body">TinyCNN / CIFAR-10 CNN</text>
+  <text x="78" y="276" class="t file">model.pt</text>
+
+  <line x1="280" y1="213" x2="316" y2="213" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="322" y="128" width="220" height="170" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="344" y="164" class="t stage">2 · Export to ONNX</text>
+  <text x="344" y="196" class="t body">Portable computation graph</text>
+  <text x="344" y="220" class="t body">opset 17, batch 1</text>
+  <text x="344" y="244" class="t body">Check operators &amp; output</text>
+  <text x="344" y="276" class="t file">model.onnx</text>
+
+  <line x1="546" y1="213" x2="582" y2="213" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="588" y="128" width="250" height="170" rx="14" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="610" y="164" class="t stage">3 · Compile with TPU-MLIR</text>
+  <text x="610" y="196" class="t body">ONNX to MLIR graph</text>
+  <text x="610" y="220" class="t body">Calibration (~100-1,000 images)</text>
+  <text x="610" y="244" class="t body">Quantize to INT8, lower to NPU</text>
+  <text x="610" y="276" class="t file">.cvimodel</text>
+
+  <line x1="842" y1="213" x2="878" y2="213" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <rect x="884" y="128" width="340" height="170" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+  <text x="906" y="164" class="t stage">4 · Run on LicheeRV Nano</text>
+  <text x="906" y="196" class="t body">cviruntime loads the .cvimodel</text>
+  <text x="906" y="220" class="t body">SG2002 NPU executes INT8 (1 TOPS)</text>
+  <text x="906" y="244" class="t body">Camera -> preprocess -> NPU -> output</text>
+  <text x="906" y="276" class="t file">edge app</text>
+
+  <!-- Week badges -->
+  <rect x="56" y="328" width="486" height="44" rx="22" fill="#2563eb"/>
+  <text x="299" y="356" text-anchor="middle" class="t week">Week 8 covers stages 1-2 and produces the calibration set</text>
+  <rect x="566" y="328" width="272" height="44" rx="22" fill="#0d9488"/>
+  <text x="702" y="356" text-anchor="middle" class="t week">Week 9: stages 3</text>
+  <rect x="862" y="328" width="362" height="44" rx="22" fill="#7c3aed"/>
+  <text x="1043" y="356" text-anchor="middle" class="t week">Week 10: stage 4 · Week 12: capstone</text>
+</svg>

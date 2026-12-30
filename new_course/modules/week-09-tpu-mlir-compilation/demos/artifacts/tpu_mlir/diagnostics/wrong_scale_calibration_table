@@ -1,0 +1,18 @@
+# mlir version: v1.28.1-20260429 cali version 1.0
+# mlir: tinycnn_bad.mlir
+# genetated time: 2026-12-30 10:20:52.485200
+# quantization threshold calculation method: ['kl']
+# histogram number: 2048
+# sample number: 100
+###
+# tune number: 5
+###
+# op_name    threshold    min    max
+input 17415.7324219 -2618.4702148 17415.7324219
+/features/features.1/Relu_output_0_Relu 28425.4997210 -0.0000000 30054.2089844
+/features/features.2/MaxPool_output_0_MaxPool 28425.4997210 -0.0000000 30054.2089844
+/features/features.4/Relu_output_0_Relu 50356.6015625 -0.0000000 50356.6015625
+/features/features.5/MaxPool_output_0_MaxPool 50356.6015625 -0.0000000 50356.6015625
+/flatten/Flatten_output_0_Flatten 50356.6015625 -0.0000000 50356.6015625
+/classifier/classifier.1/Relu_output_0_Relu 133260.2187500 0.0000000 133260.2187500
+logits_Gemm 118993.1562500 -103339.8906250 118993.1562500

@@ -1,0 +1,18 @@
+{
+  "board_total_mib": 256,
+  "note": "Board total is 256 MiB (vendor label '256 MB'), shared with Linux and runtime.",
+  "known_items_bytes": {
+    "fp32_onnx_file": 10500507,
+    "int8_weight_payload_estimate": 2603636,
+    "input_uint8_320x320x3": 307200,
+    "input_uint8_640x640x3": 1228800,
+    "output_fp32_320": 50400,
+    "output_fp32_640": 201600
+  },
+  "must_measure_on_board": [
+    "compiled .cvimodel size including scales/metadata",
+    "peak activation memory (scales with resolution)",
+    "cviruntime process overhead and camera/display buffers",
+    "Linux baseline memory use"
+  ]
+}

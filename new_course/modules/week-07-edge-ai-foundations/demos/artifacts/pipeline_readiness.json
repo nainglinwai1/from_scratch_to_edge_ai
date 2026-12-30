@@ -1,0 +1,413 @@
+{
+  "seed": 42,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Train and freeze in PyTorch",
+      "artifact": "model.pt + model card",
+      "owner": "Week 6 (model) / Week 7 (plan)"
+    },
+    {
+      "stage": 2,
+      "name": "Export to ONNX and validate parity",
+      "artifact": "model.onnx (opset 17, batch 1)",
+      "owner": "Week 8"
+    },
+    {
+      "stage": 3,
+      "name": "Audit operators and plan fallback",
+      "artifact": "op inventory + risk list",
+      "owner": "Week 7 plan / Week 9 execution"
+    },
+    {
+      "stage": 4,
+      "name": "Prepare calibration images",
+      "artifact": "image folder (~100-1,000 train images)",
+      "owner": "Week 8 / Week 9"
+    },
+    {
+      "stage": 5,
+      "name": "Compile with TPU-MLIR (CV18xx path)",
+      "artifact": ".cvimodel (INT8 symmetric)",
+      "owner": "Week 9"
+    },
+    {
+      "stage": 6,
+      "name": "Run with cviruntime on the SG2002",
+      "artifact": "edge application",
+      "owner": "Week 10"
+    },
+    {
+      "stage": 7,
+      "name": "Benchmark and validate on target",
+      "artifact": "metrics.json + report",
+      "owner": "Week 10-12"
+    }
+  ],
+  "op_audit_labels": {
+    "Conv": {
+      "status": "NPU-eligible",
+      "note": "standard convolution"
+    },
+    "Relu": {
+      "status": "NPU-eligible",
+      "note": "standard activation"
+    },
+    "MaxPool": {
+      "status": "NPU-eligible",
+      "note": "standard pooling"
+    },
+    "Flatten": {
+      "status": "NPU-eligible",
+      "note": "static shape; confirm layout handling"
+    },
+    "Gemm": {
+      "status": "NPU-eligible",
+      "note": "standard dense layer"
+    },
+    "Reshape": {
+      "status": "Needs static shape",
+      "note": "dynamic target shapes are risky"
+    },
+    "GridSample": {
+      "status": "Fallback risk",
+      "note": "verify support; replace or budget CPU fallback"
+    },
+    "NonMaxSuppression": {
+      "status": "Post-processing",
+      "note": "keep on CPU outside the NPU graph"
+    }
+  },
+  "profiles": {
+    "A": {
+      "profile": "A",
+      "title": "Profile A - TinyCNN-MNIST (clean graph)",
+      "source": "Week 8 reference ONNX graph: 10 nodes, 5 op types",
+      "audit": {
+        "rows": [
+          {
+            "op": "Conv",
+            "count": 2,
+            "status": "NPU-eligible",
+            "note": "standard convolution"
+          },
+          {
+            "op": "Relu",
+            "count": 3,
+            "status": "NPU-eligible",
+            "note": "standard activation"
+          },
+          {
+            "op": "MaxPool",
+            "count": 2,
+            "status": "NPU-eligible",
+            "note": "standard pooling"
+          },
+          {
+            "op": "Flatten",
+            "count": 1,
+            "status": "NPU-eligible",
+            "note": "static shape; confirm layout handling"
+          },
+          {
+            "op": "Gemm",
+            "count": 2,
+            "status": "NPU-eligible",
+            "note": "standard dense layer"
+          }
+        ],
+        "total_nodes": 10,
+        "eligible_nodes": 10,
+        "eligible_pct": 100.0,
+        "risky_ops": []
+      },
+      "gates": [
+        {
+          "id": "input_contract",
+          "label": "Fixed input contract: batch 1, NCHW, dtype, preprocessing documented",
+          "status": "PASS"
+        },
+        {
+          "id": "onnx_plan",
+          "label": "ONNX export and parity plan defined (opset 17; Week 8 executes)",
+          "status": "PASS"
+        },
+        {
+          "id": "operator_coverage",
+          "label": "All graph nodes NPU-eligible, or fallback explicitly budgeted",
+          "status": "PASS"
+        },
+        {
+          "id": "calibration_plan",
+          "label": "Calibration: 100-1,000 train images, stratified, seed recorded",
+          "status": "PASS"
+        },
+        {
+          "id": "benchmark_plan",
+          "label": "Benchmark protocol: warm-up, 1,000 runs, median/p95/p99, memory, soak",
+          "status": "PASS"
+        }
+      ],
+      "passed": 5,
+      "total_gates": 5,
+      "verdict": "READY"
+    },
+    "B": {
+      "profile": "B",
+      "title": "Profile B - Detector-320 (illustrative risky graph)",
+      "source": "Illustrative planning profile: 12 nodes, 5 op types",
+      "audit": {
+        "rows": [
+          {
+            "op": "Conv",
+            "count": 4,
+            "status": "NPU-eligible",
+            "note": "standard convolution"
+          },
+          {
+            "op": "Relu",
+            "count": 4,
+            "status": "NPU-eligible",
+            "note": "standard activation"
+          },
+          {
+            "op": "MaxPool",
+            "count": 2,
+            "status": "NPU-eligible",
+            "note": "standard pooling"
+          },
+          {
+            "op": "GridSample",
+            "count": 1,
+            "status": "Fallback risk",
+            "note": "verify support; replace or budget CPU fallback"
+          },
+          {
+            "op": "NonMaxSuppression",
+            "count": 1,
+            "status": "Post-processing",
+            "note": "keep on CPU outside the NPU graph"
+          }
+        ],
+        "total_nodes": 12,
+        "eligible_nodes": 10,
+        "eligible_pct": 83.33333333333333,
+        "risky_ops": [
+          "GridSample",
+          "NonMaxSuppression"
+        ]
+      },
+      "gates": [
+        {
+          "id": "input_contract",
+          "label": "Fixed input contract: batch 1, NCHW, dtype, preprocessing documented",
+          "status": "PASS"
+        },
+        {
+          "id": "onnx_plan",
+          "label": "ONNX export and parity plan defined (opset 17; Week 8 executes)",
+          "status": "PASS"
+        },
+        {
+          "id": "operator_coverage",
+          "label": "All graph nodes NPU-eligible, or fallback explicitly budgeted",
+          "status": "FAIL"
+        },
+        {
+          "id": "calibration_plan",
+          "label": "Calibration: 100-1,000 train images, stratified, seed recorded",
+          "status": "PASS"
+        },
+        {
+          "id": "benchmark_plan",
+          "label": "Benchmark protocol: warm-up, 1,000 runs, median/p95/p99, memory, soak",
+          "status": "PASS"
+        }
+      ],
+      "passed": 4,
+      "total_gates": 5,
+      "verdict": "NOT READY"
+    },
+    "B_fixed": {
+      "profile": "B_fixed",
+      "title": "Profile B after fixes (NMS moved to CPU post-processing, GridSample replaced)",
+      "source": "Illustrative remediation: 10 NPU nodes",
+      "audit": {
+        "rows": [
+          {
+            "op": "Conv",
+            "count": 4,
+            "status": "NPU-eligible",
+            "note": "standard convolution"
+          },
+          {
+            "op": "Relu",
+            "count": 4,
+            "status": "NPU-eligible",
+            "note": "standard activation"
+          },
+          {
+            "op": "MaxPool",
+            "count": 2,
+            "status": "NPU-eligible",
+            "note": "standard pooling"
+          }
+        ],
+        "total_nodes": 10,
+        "eligible_nodes": 10,
+        "eligible_pct": 100.0,
+        "risky_ops": []
+      },
+      "gates": [
+        {
+          "id": "input_contract",
+          "label": "Fixed input contract: batch 1, NCHW, dtype, preprocessing documented",
+          "status": "PASS"
+        },
+        {
+          "id": "onnx_plan",
+          "label": "ONNX export and parity plan defined (opset 17; Week 8 executes)",
+          "status": "PASS"
+        },
+        {
+          "id": "operator_coverage",
+          "label": "All graph nodes NPU-eligible, or fallback explicitly budgeted",
+          "status": "PASS"
+        },
+        {
+          "id": "calibration_plan",
+          "label": "Calibration: 100-1,000 train images, stratified, seed recorded",
+          "status": "PASS"
+        },
+        {
+          "id": "benchmark_plan",
+          "label": "Benchmark protocol: warm-up, 1,000 runs, median/p95/p99, memory, soak",
+          "status": "PASS"
+        }
+      ],
+      "passed": 5,
+      "total_gates": 5,
+      "verdict": "READY"
+    }
+  },
+  "calibration": {
+    "32x32": {
+      "n_total": 300,
+      "classes": 10,
+      "per_class": 30,
+      "class_counts": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "seed": 42,
+      "split": "train",
+      "within_recommended_100_1000": true,
+      "raw_bytes": 921600,
+      "raw_mb": 0.9216,
+      "preprocessed_bytes": 3686400,
+      "preprocessed_mb": 3.6864,
+      "preprocessed_mib": 3.515625
+    },
+    "640x640": {
+      "n_total": 300,
+      "classes": 10,
+      "per_class": 30,
+      "class_counts": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "seed": 42,
+      "split": "train",
+      "within_recommended_100_1000": true,
+      "raw_bytes": 368640000,
+      "raw_mb": 368.64,
+      "preprocessed_bytes": 1474560000,
+      "preprocessed_mb": 1474.56,
+      "preprocessed_mib": 1406.25
+    }
+  },
+  "benchmark_sim": {
+    "timed_runs": 1000,
+    "warmup_runs": 100,
+    "warmup_mean_ms": 28.474865194258065,
+    "first_ten_mean_ms": 34.24130525488797,
+    "first_ten_fps": 29.204494179066067,
+    "spike_runs": 37,
+    "median_ms": 18.041531090775955,
+    "p95_ms": 19.489956020990377,
+    "p99_ms": 30.161144696089572,
+    "mean_ms": 18.399135795649645,
+    "min_ms": 15.5,
+    "max_ms": 32.04229412962297,
+    "median_fps": 55.4276682488033,
+    "p95_fps": 51.30847904033317,
+    "p99_fps": 33.155240295957704,
+    "overhead_ms": 8.0,
+    "target_fps": 30.0,
+    "frame_period_ms": 33.333333333333336,
+    "inference_budget_ms": 25.333333333333336,
+    "e2e_median_ms": 26.041531090775955,
+    "e2e_p95_ms": 27.489956020990377,
+    "e2e_p99_ms": 38.16114469608957,
+    "e2e_median_fps": 38.40019991582619,
+    "e2e_p95_fps": 36.376922510768466,
+    "e2e_p99_fps": 26.20466466516848,
+    "deadline_misses": 37,
+    "deadline_miss_pct": 3.6999999999999997,
+    "runs_above_p95": 50
+  },
+  "fallback": {
+    "base_median_ms": 18.0,
+    "base_p95_ms": 21.5,
+    "fallback_added_ms": 13.0,
+    "overhead_ms": 8.0,
+    "target_fps": 30.0,
+    "frame_period_ms": 33.333333333333336,
+    "clean": {
+      "inference_median_ms": 18.0,
+      "inference_p95_ms": 21.5,
+      "e2e_median_ms": 26.0,
+      "e2e_p95_ms": 29.5,
+      "median_fps": 38.46153846153846,
+      "p95_fps": 33.898305084745765
+    },
+    "fallback": {
+      "inference_median_ms": 31.0,
+      "inference_p95_ms": 34.5,
+      "e2e_median_ms": 39.0,
+      "e2e_p95_ms": 42.5,
+      "median_fps": 25.641025641025642,
+      "p95_fps": 23.529411764705884
+    }
+  },
+  "soak": {
+    "minutes": 30,
+    "fps": 30,
+    "frames": 54000
+  },
+  "benchmark_duration_s": {
+    "runs_per_model": 1100,
+    "one_model_at_18ms": 19.8,
+    "three_models_at_18ms": 59.4
+  },
+  "runs_above_p95": {
+    "n_1000": 50,
+    "n_200": 10
+  }
+}

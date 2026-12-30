@@ -1,0 +1,20 @@
+# Week 9 — Compiling for the SG2002 NPU with TPU-MLIR
+# Host lab runtime dependencies, tested with Python 3.12.3:
+#   onnx 1.17.0 · onnxruntime 1.20.1 · numpy 1.26.4
+#   matplotlib 3.10.9 · Pillow 10.2.0
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+#
+# The TPU-MLIR compiler is NOT installed here. It runs in Docker image
+# sophgo/tpuc_dev:v3.4 (Python 3.10) with a separate virtual environment:
+#   tpu_mlir[onnx]==1.28.1 + psutil + CPU torch
+# Keep that container venv separate from this host lab environment. Avoid
+# tpu_mlir[all], which pulls paddlepaddle/paddle2onnx and is not needed for ONNX.
+onnx>=1.16,<1.19
+onnxruntime>=1.18,<1.22
+numpy>=1.24,<2.0
+matplotlib>=3.6,<4.0
+Pillow>=9.0,<12.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0

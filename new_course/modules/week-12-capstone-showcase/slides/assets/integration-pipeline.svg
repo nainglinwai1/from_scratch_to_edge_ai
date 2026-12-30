@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">Capstone integration contract: six stages and their checks</title>
+  <desc id="desc">Camera capture, preprocessing with numeric parity, model load, inference, postprocessing, and output or action. Each stage has a check: frame valid; parity within tolerance; input and output contract; latency samples; label and confidence; logged output with an evidence tag.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 30px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #475569; }
+      .stage { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 14px; fill: #334155; }
+      .check { font-size: 13px; font-weight: 700; fill: #0f766e; }
+      .note { font-size: 14px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#f8fafc"/>
+  <text x="56" y="48" class="t h">The integration contract: six stages, six checks</text>
+  <text x="56" y="78" class="t sub">A capstone works when every arrow has a verified contract — not just when one frame prints the right label.</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="56" y="146" class="t stage">1 · Capture</text>
+  <text x="56" y="176" class="t body">MIPI CSI camera</text>
+  <text x="56" y="198" class="t body">frame + timestamp</text>
+  <text x="56" y="220" class="t body">format, resolution</text>
+  <text x="56" y="262" class="t check">CHECK</text>
+  <text x="56" y="282" class="t body">frame decoded,</text>
+  <text x="56" y="300" class="t body">expected shape</text>
+
+  <line x1="222" y1="214" x2="242" y2="214" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <rect x="244" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="260" y="146" class="t stage">2 · Preprocess</text>
+  <text x="260" y="176" class="t body">resize, /255,</text>
+  <text x="260" y="198" class="t body">normalize, NCHW</text>
+  <text x="260" y="220" class="t body">as in training</text>
+  <text x="260" y="262" class="t check">CHECK</text>
+  <text x="260" y="282" class="t body">parity ≤ 1e-5</text>
+  <text x="260" y="300" class="t body">+ negative control</text>
+
+  <line x1="426" y1="214" x2="446" y2="214" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <rect x="448" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="464" y="146" class="t stage">3 · Load model</text>
+  <text x="464" y="176" class="t body">cviruntime loads</text>
+  <text x="464" y="198" class="t body">.cvimodel (board)</text>
+  <text x="464" y="220" class="t body">ORT loads ONNX (host)</text>
+  <text x="464" y="262" class="t check">CHECK</text>
+  <text x="464" y="282" class="t body">IO names, shapes,</text>
+  <text x="464" y="300" class="t body">format</text>
+
+  <line x1="630" y1="214" x2="650" y2="214" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <rect x="652" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="668" y="146" class="t stage">4 · Inference</text>
+  <text x="668" y="176" class="t body">CVI_NN_Forward</text>
+  <text x="668" y="198" class="t body">INT8 NPU; warm-up</text>
+  <text x="668" y="220" class="t body">+ timed runs</text>
+  <text x="668" y="262" class="t check">CHECK</text>
+  <text x="668" y="282" class="t body">finite outputs;</text>
+  <text x="668" y="300" class="t body">latency protocol</text>
+
+  <line x1="834" y1="214" x2="854" y2="214" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 5 -->
+  <rect x="856" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="872" y="146" class="t stage">5 · Postprocess</text>
+  <text x="872" y="176" class="t body">softmax / decode</text>
+  <text x="872" y="198" class="t body">threshold, top-k</text>
+  <text x="872" y="220" class="t body">labels, NMS</text>
+  <text x="872" y="262" class="t check">CHECK</text>
+  <text x="872" y="282" class="t body">label in range,</text>
+  <text x="872" y="300" class="t body">confidence valid</text>
+
+  <line x1="1038" y1="214" x2="1058" y2="214" stroke="#334155" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Stage 6 -->
+  <rect x="1060" y="112" width="180" height="206" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="1076" y="146" class="t stage">6 · Output</text>
+  <text x="1076" y="176" class="t body">label / overlay</text>
+  <text x="1076" y="198" class="t body">alert / actuation</text>
+  <text x="1076" y="220" class="t body">logged line</text>
+  <text x="1076" y="262" class="t check">CHECK</text>
+  <text x="1076" y="282" class="t body">output emitted</text>
+  <text x="1076" y="300" class="t body">+ evidence tag</text>
+
+  <!-- Footer notes -->
+  <rect x="40" y="344" width="600" height="44" rx="22" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="340" y="372" text-anchor="middle" class="t note">Train-time, device-time, and simulator preprocessing must produce the same tensor.</text>
+  <rect x="656" y="344" width="584" height="44" rx="22" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="948" y="372" text-anchor="middle" class="t note">Host simulator replaces stages 3–4 only; label those runs HOST-SIMULATED.</text>
+</svg>

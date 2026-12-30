@@ -1,0 +1,268 @@
+{
+  "experiment": "Week 11 synthetic metal-defect YOLO11n fine-tuning and ONNX audit",
+  "synthetic_dataset": true,
+  "seed": 42,
+  "dataset": {
+    "name": "metal_defects (synthetic)",
+    "classes": [
+      "dent",
+      "scratch"
+    ],
+    "class_ids": {
+      "dent": 0,
+      "scratch": 1
+    },
+    "image_size": [
+      320,
+      320
+    ],
+    "split_counts": {
+      "train": {
+        "images": 56,
+        "label_files": 56,
+        "objects": 83,
+        "empty_label_files": 0,
+        "per_class": {
+          "dent": 44,
+          "scratch": 39
+        }
+      },
+      "val": {
+        "images": 12,
+        "label_files": 12,
+        "objects": 19,
+        "empty_label_files": 0,
+        "per_class": {
+          "dent": 7,
+          "scratch": 12
+        }
+      },
+      "test": {
+        "images": 12,
+        "label_files": 12,
+        "objects": 18,
+        "empty_label_files": 0,
+        "per_class": {
+          "dent": 9,
+          "scratch": 9
+        }
+      }
+    }
+  },
+  "library_versions": {
+    "python": "3.12.3",
+    "ultralytics": "8.4.265",
+    "torch": "2.13.0+cu130",
+    "torchvision": "0.28.0+cu130",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.20.1",
+    "numpy": "1.26.4",
+    "opencv": "4.11.0",
+    "matplotlib": "3.10.9"
+  },
+  "environment": {
+    "device": "cuda (NVIDIA GeForce RTX 5070 Ti Laptop GPU)",
+    "host_cpu_latency_note": "ONNX Runtime CPU timings depend on machine, load, and thread settings; ratios are the teaching point, not absolute milliseconds."
+  },
+  "training": {
+    "base_model": "yolo11n.pt",
+    "base_checkpoint_bytes": 5613764,
+    "epochs": 15,
+    "imgsz": 320,
+    "batch": 16,
+    "seed": 42,
+    "workers": 0,
+    "train_seconds": 14.0,
+    "params_before_80class": 2624080,
+    "params_after_2class": 2605126,
+    "onnx_initializer_elements": 2603636,
+    "best_weights": "runs/week11_yolo11n/weights/best.pt (not shipped)"
+  },
+  "validation": {
+    "precision": 0.8479,
+    "recall": 0.9462,
+    "map50": 0.8544,
+    "map50_95": 0.6022,
+    "per_class": {
+      "dent": {
+        "precision": 0.968,
+        "recall": 1.0,
+        "map50": 1.0,
+        "map50_95": 0.8362
+      },
+      "scratch": {
+        "precision": 0.7278,
+        "recall": 0.8924,
+        "map50": 0.7088,
+        "map50_95": 0.3683
+      }
+    }
+  },
+  "test": {
+    "precision": 0.9008,
+    "recall": 1.0,
+    "map50": 0.9589,
+    "map50_95": 0.7777,
+    "per_class": {
+      "dent": {
+        "precision": 0.9852,
+        "recall": 1.0,
+        "map50": 1.0,
+        "map50_95": 0.7753
+      },
+      "scratch": {
+        "precision": 0.8164,
+        "recall": 1.0,
+        "map50": 0.9178,
+        "map50_95": 0.7801
+      }
+    }
+  },
+  "operating_point": {
+    "conf": 0.25,
+    "iou": 0.5,
+    "matching": "class-aware P/R; class-agnostic confusion matrix",
+    "tp": 19,
+    "fp": 10,
+    "fn": 0,
+    "precision": 0.6552,
+    "recall": 1.0,
+    "f1": 0.7917,
+    "detections": 29,
+    "confusion_matrix": [
+      [
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "labels": [
+      "dent",
+      "scratch",
+      "background"
+    ]
+  },
+  "onnx_320": {
+    "bytes": 10500507,
+    "opset": 17,
+    "ir_version": 8,
+    "nodes": 320,
+    "initializers": 195,
+    "inputs": [
+      {
+        "name": "images",
+        "shape": [
+          1,
+          3,
+          320,
+          320
+        ],
+        "dtype": "FLOAT"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          6,
+          2100
+        ],
+        "dtype": "FLOAT"
+      }
+    ],
+    "top_ops": {
+      "Conv": 88,
+      "Mul": 79,
+      "Sigmoid": 78,
+      "Concat": 21,
+      "Add": 16,
+      "Reshape": 11,
+      "Split": 10,
+      "MaxPool": 3,
+      "Transpose": 3,
+      "MatMul": 2
+    },
+    "flops": {
+      "macs": 798948800,
+      "flops": 1597897600,
+      "gflops": 1.5979,
+      "macs_by_op": {
+        "Conv": 797028800,
+        "MatMul": 1920000
+      },
+      "note": "Conv + Gemm + MatMul only; bias adds and element-wise ops excluded."
+    },
+    "export_seconds": 0.44,
+    "equivalence_max_abs_diff": {
+      "all": 0.001251220703125,
+      "boxes": 0.001251220703125,
+      "scores": 2.086162567138672e-06,
+      "note": "PyTorch float32 vs ONNX Runtime on one 320x320 validation image; boxes in input pixels."
+    }
+  },
+  "onnx_640_temp": {
+    "bytes": 10576162,
+    "outputs": [
+      {
+        "name": "output0",
+        "shape": [
+          1,
+          6,
+          8400
+        ],
+        "dtype": "FLOAT"
+      }
+    ],
+    "flops_gflops": 6.4377,
+    "flops_ratio_640_over_320": 4.029
+  },
+  "latency_host_ort": {
+    "protocol": {
+      "provider": "CPUExecutionProvider",
+      "batch": 1,
+      "warmup_runs": 30,
+      "timed_runs_320": 200,
+      "timed_runs_640": 100,
+      "threads": 4,
+      "input": "one fixed validation image, RGB 0-1 NCHW"
+    },
+    "320": {
+      "n_warmup": 30,
+      "n_runs": 200,
+      "threads": 4,
+      "batch": 1,
+      "median_ms": 6.717,
+      "p95_ms": 7.004,
+      "min_ms": 6.397
+    },
+    "640": {
+      "n_warmup": 30,
+      "n_runs": 100,
+      "threads": 4,
+      "batch": 1,
+      "median_ms": 25.079,
+      "p95_ms": 26.206,
+      "min_ms": 23.695
+    },
+    "median_ratio_640_over_320": 3.734
+  },
+  "artifacts": {
+    "training_curves": "artifacts/training_curves.png",
+    "results_csv": "artifacts/results.csv",
+    "confusion_matrix": "artifacts/confusion_matrix.png",
+    "val_predictions": "artifacts/val_predictions.png",
+    "val_raw_outputs": "artifacts/val_raw_outputs.npz",
+    "onnx_audit": "artifacts/onnx_audit.json"
+  }
+}

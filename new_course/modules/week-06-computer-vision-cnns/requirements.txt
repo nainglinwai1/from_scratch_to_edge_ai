@@ -1,0 +1,17 @@
+# Week 6 — Computer Vision & CNNs
+# Runtime dependencies, tested with Python 3.12:
+#   torch 2.13.0 · torchvision 0.28.0 · numpy 1.26.4 · matplotlib 3.10.9
+#   scikit-learn 1.9.0 · Pillow 10.2.0
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+# A GPU is optional; CPU works (training takes minutes instead of ~21 seconds).
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+numpy>=1.24,<2.0
+matplotlib>=3.6,<4.0
+scikit-learn>=1.2,<2.0
+Pillow>=9.5,<13.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0
+# Optional: seaborn>=0.12,<1.0 (not required; plots use Matplotlib only)

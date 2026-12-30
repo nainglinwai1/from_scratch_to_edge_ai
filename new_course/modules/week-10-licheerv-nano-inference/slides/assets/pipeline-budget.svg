@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative pipeline latency budget against 30 fps and 60 fps frame periods</title>
+  <desc id="desc">A serial camera-to-output pipeline with illustrative stage means: capture 9.5 ms, preprocess 5.0 ms, inference 2.8 ms, postprocess 0.9 ms, output 1.3 ms; total 19.5 ms. Against a 30 fps frame period of 33.33 ms this uses 58.5 percent of the budget and leaves 13.83 ms headroom. Against a 60 fps period of 16.67 ms the same pipeline overruns by 2.83 ms. Stage times are illustrative, not measurements.</desc>
+  <defs>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .lbl { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .small { font-size: 13px; fill: #475569; }
+      .white { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .note { font-size: 13px; fill: #b45309; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="520" fill="#f8fafc"/>
+  <text x="48" y="46" class="t h">Frame budget: serial pipeline vs 30 fps and 60 fps</text>
+  <text x="48" y="74" class="t sub">Illustrative stage means — replace with your measured stage timings before drawing conclusions.</text>
+
+  <!-- 30 fps bar: 33.33 ms = 1120 px -->
+  <text x="48" y="126" class="t lbl">30 fps · period 33.33 ms</text>
+  <rect x="80" y="140" width="319" height="64" fill="#2563eb"/>
+  <rect x="399" y="140" width="168" height="64" fill="#0d9488"/>
+  <rect x="567" y="140" width="94" height="64" fill="#7c3aed"/>
+  <rect x="661" y="140" width="30" height="64" fill="#d97706"/>
+  <rect x="691" y="140" width="44" height="64" fill="#475569"/>
+  <rect x="735" y="140" width="465" height="64" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="80" y="140" width="1120" height="64" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+
+  <!-- labels above 30fps segments -->
+  <text x="239" y="132" text-anchor="middle" class="t lbl">capture 9.5</text>
+  <text x="483" y="132" text-anchor="middle" class="t lbl">preprocess 5.0</text>
+  <text x="614" y="132" text-anchor="middle" class="t lbl">infer 2.8</text>
+  <text x="712" y="132" text-anchor="middle" class="t small">post 0.9 · out 1.3</text>
+  <text x="967" y="176" text-anchor="middle" class="t lbl" fill="#475569">headroom 13.83 ms (41.5%)</text>
+
+  <text x="80" y="232" class="t small">used 19.50 ms = 58.5% of the 30 fps period · max serial rate 1000 / 19.5 = 51.3 fps</text>
+
+  <!-- 60 fps bar at same scale: 16.67 ms = 560 px; used 19.5 ms = 655 px -->
+  <text x="48" y="288" class="t lbl">60 fps · period 16.67 ms</text>
+  <rect x="80" y="302" width="319" height="64" fill="#2563eb"/>
+  <rect x="399" y="302" width="168" height="64" fill="#0d9488"/>
+  <rect x="567" y="302" width="94" height="64" fill="#7c3aed"/>
+  <rect x="661" y="302" width="30" height="64" fill="#d97706"/>
+  <rect x="691" y="302" width="44" height="64" fill="#475569"/>
+  <!-- overflow region 640..735 -->
+  <rect x="640" y="302" width="95" height="64" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="80" y="302" width="560" height="64" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="967" y="326" text-anchor="middle" class="t note">overrun 2.83 ms</text>
+  <text x="967" y="348" text-anchor="middle" class="t small">the same 19.50 ms pipeline misses 60 fps</text>
+
+  <text x="80" y="396" class="t small">The 60 fps budget (16.67 ms) is shorter than the serial pipeline; the overflow is 19.50 − 16.67 = 2.83 ms.</text>
+
+  <!-- legend -->
+  <rect x="80" y="432" width="18" height="18" fill="#2563eb"/><text x="106" y="447" class="t small">capture 9.5 ms</text>
+  <rect x="226" y="432" width="18" height="18" fill="#0d9488"/><text x="252" y="447" class="t small">preprocess 5.0 ms</text>
+  <rect x="392" y="432" width="18" height="18" fill="#7c3aed"/><text x="418" y="447" class="t small">inference 2.8 ms</text>
+  <rect x="558" y="432" width="18" height="18" fill="#d97706"/><text x="584" y="447" class="t small">postprocess 0.9 ms</text>
+  <rect x="724" y="432" width="18" height="18" fill="#475569"/><text x="750" y="447" class="t small">output 1.3 ms</text>
+  <rect x="876" y="432" width="18" height="18" fill="#e2e8f0" stroke="#94a3b8"/><text x="902" y="447" class="t small">headroom</text>
+
+  <text x="80" y="490" class="t small">Illustrative numbers used in Week 10 Lesson 2 and Demo 2; they are NOT LicheeRV Nano measurements.</text>
+</svg>

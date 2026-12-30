@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Week 11 pipeline: Label Studio data to YOLO, ONNX, TPU-MLIR, cvimodel, and LicheeRV Nano</title>
+  <desc id="desc">Six stages: Label Studio rectangle labels export JSON; converter writes YOLO images, labels, data YAML; fine-tuned yolo11n with validation metrics; static ONNX export with audit; TPU-MLIR CV181x calibration and INT8 cvimodel; cviruntime camera app on LicheeRV Nano with CPU postprocessing.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #0f172a; }
+      .h { font-size: 28px; font-weight: 700; }
+      .sub { font-size: 16px; fill: #475569; }
+      .stage { font-size: 17px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 14px; fill: #334155; }
+      .file { font-family: 'Consolas', 'SFMono-Regular', monospace; font-size: 14px; font-weight: 700; fill: #1d4ed8; }
+      .week { font-size: 14px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" fill="#f8fafc"/>
+  <text x="48" y="46" class="t h">Week 11: from labelled images to a detector on the SG2002 NPU</text>
+  <text x="48" y="74" class="t sub">Data quality and metric honesty are decided before the compiler; the NPU path re-validates predictions at every stage.</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="112" width="180" height="168" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="66" y="144" class="t stage">1 · Label</text>
+  <text x="66" y="172" class="t body">Label Studio</text>
+  <text x="66" y="194" class="t body">RectangleLabels</text>
+  <text x="66" y="216" class="t body">percent boxes</text>
+  <text x="66" y="252" class="t file">export.json</text>
+
+  <!-- Stage 2 -->
+  <rect x="262" y="112" width="180" height="168" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="280" y="144" class="t stage">2 · Convert</text>
+  <text x="280" y="172" class="t body">percentage →</text>
+  <text x="280" y="194" class="t body">normalized YOLO</text>
+  <text x="280" y="216" class="t body">split by image</text>
+  <text x="280" y="252" class="t file">data.yaml</text>
+
+  <!-- Stage 3 -->
+  <rect x="476" y="112" width="180" height="168" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="494" y="144" class="t stage">3 · Fine-tune</text>
+  <text x="494" y="172" class="t body">yolo11n, 320 px</text>
+  <text x="494" y="194" class="t body">P / R / mAP</text>
+  <text x="494" y="216" class="t body">per-class errors</text>
+  <text x="494" y="252" class="t file">best.pt</text>
+
+  <!-- Stage 4 -->
+  <rect x="690" y="112" width="180" height="168" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2.5"/>
+  <text x="708" y="144" class="t stage">4 · Export</text>
+  <text x="708" y="172" class="t body">static batch 1</text>
+  <text x="708" y="194" class="t body">opset 17, simplify</text>
+  <text x="708" y="216" class="t body">shape/op audit</text>
+  <text x="708" y="252" class="t file">model.onnx</text>
+
+  <!-- Stage 5 -->
+  <rect x="904" y="112" width="180" height="168" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="922" y="144" class="t stage">5 · Compile</text>
+  <text x="922" y="172" class="t body">TPU-MLIR cv181x</text>
+  <text x="922" y="194" class="t body">INT8 calibration</text>
+  <text x="922" y="216" class="t body">validate decode</text>
+  <text x="922" y="252" class="t file">.cvimodel</text>
+
+  <!-- Stage 6 -->
+  <rect x="1118" y="112" width="114" height="168" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
+  <text x="1134" y="144" class="t stage">6 · Board</text>
+  <text x="1134" y="172" class="t body">cviruntime</text>
+  <text x="1134" y="194" class="t body">sigmoid +</text>
+  <text x="1134" y="216" class="t body">NMS / overlay</text>
+  <text x="1134" y="252" class="t file">app</text>
+
+  <!-- Arrows -->
+  <line x1="228" y1="196" x2="258" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="442" y1="196" x2="472" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="656" y1="196" x2="686" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="870" y1="196" x2="900" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="1084" y1="196" x2="1114" y2="196" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Week tags -->
+  <rect x="48" y="300" width="180" height="28" rx="14" fill="#2563eb"/>
+  <text x="78" y="319" class="week">Week 11 · Session 1</text>
+  <rect x="262" y="300" width="180" height="28" rx="14" fill="#2563eb"/>
+  <text x="292" y="319" class="week">Week 11 · Session 1</text>
+  <rect x="476" y="300" width="180" height="28" rx="14" fill="#0d9488"/>
+  <text x="510" y="319" class="week">Week 11 · Session 1</text>
+  <rect x="690" y="300" width="180" height="28" rx="14" fill="#0d9488"/>
+  <text x="730" y="319" class="week">Week 11 · Session 2</text>
+  <rect x="904" y="300" width="180" height="28" rx="14" fill="#d97706"/>
+  <text x="944" y="319" class="week">Week 11 · Session 2</text>
+  <rect x="1118" y="300" width="114" height="28" rx="14" fill="#d97706"/>
+  <text x="1134" y="319" class="week">Week 11 · S2</text>
+</svg>

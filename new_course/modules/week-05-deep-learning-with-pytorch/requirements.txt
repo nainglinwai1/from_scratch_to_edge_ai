@@ -1,0 +1,15 @@
+# Week 5 — Deep Learning with PyTorch
+# Runtime dependencies, tested with Python 3.12:
+#   torch 2.13.0 · torchvision 0.28.0 · numpy 1.26.4 · matplotlib 3.10.9
+# Install from the module root:
+#   python -m pip install -r requirements.txt
+# A CUDA GPU is optional: every notebook runs on CPU as well. The reference
+# numbers in demos/artifacts/metrics.json were produced on a CUDA GPU; a CPU
+# run with the same seed reaches 97.08% instead of 97.07% on MNIST.
+torch>=2.2,<3.0
+torchvision>=0.17,<1.0
+numpy>=1.24,<2.0
+matplotlib>=3.6,<4.0
+jupyter>=1.0,<2.0
+notebook>=7.0,<8.0
+ipykernel>=6.0,<8.0
